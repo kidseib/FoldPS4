@@ -1,0 +1,20 @@
+name: Offline CPU tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host-and-qemu:
+    runs-on: ubuntu-latest
+    container: debian:13
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install host test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends build-essential python3 qemu-user
+      - name: Host diagnostic and test harness
+        run: make test test-tools
+      - name: QEMU feature profile matrix
+        run: make test-qemu

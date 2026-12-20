@@ -1,0 +1,10 @@
+shadPS4 v0.21.0 on Debian 13; SDL dummy video driver + Mesa lavapipe
+Emulator-only stage built with OpenOrbis v0.5.4 / clang 19.1.7
+[Loader] <Info> (shadPS4:Main) emulator.cpp:536 Run: Game id: FOLD00001 Title: FoldPS4 Diagnostic
+[Loader] <Info> (shadPS4:Main) emulator.cpp:537 Run: Fw: 0x0 App Version: 00.01
+[Lib.Kernel] <Info> (shadPS4:Main) libs.cpp:115 InitHLELibs: Initializing HLE libraries
+[Render.Vulkan] <Info> (shadPS4:Main) vk_platform.cpp:259 CreateInstance: Creating vulkan instance
+[Render.Vulkan] <Info> (shadPS4:Main) vk_instance.cpp:737 CollectPhysicalMemoryInfo: GPU memory budget is 8943 MiB
+[Render.Vulkan] <Critical> (shadPS4:Main) vk_platform.cpp:120 CreateSurface: Presentation not supported on this platform
+[Debug] <Critical> (shadPS4:Main) vk_platform.cpp:121 CreateSurface: Unreachable code!
+Outcome: no fresh guest report. Runner exited 1, NOT PASS. Xvfb could not establish listening sockets. Physical console was not tested.

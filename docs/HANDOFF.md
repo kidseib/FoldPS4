@@ -1,5 +1,16 @@
 # Agent handoff — 2026-12-19 / Alpha 0.1
 
+## Testing infrastructure update — 2026-12-19
+
+See docs/EMULATION.md for the setup and tests. QEMU 10.0.13 passed three offline
+feature profiles; 10 validator tests passed. Both PS4 emulator stages build.
+shadPS4 v0.21.0 reaches HLE/Vulkan but cannot present in this cloud host; no native
+guest report yet. Rebuilt local PKG passes 28 checks; release remains Alpha 0.1.
+Next: run shad-smoke-stage with real desktop Vulkan and get the owner report.
+Do not substitute emulation for the physical test. CI workflow added; run
+status must be checked on GitHub. Offline network mocks are deferred until
+real transport code exists.
+
 ## What exists today
 A real native PS4 executable and a 6,619,136-byte installable diagnostic FPKG
 were built. It runs a short local numerical smoke test and CPU feature probe.

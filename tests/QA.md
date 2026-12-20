@@ -7,3 +7,10 @@
 - PKG validation: all 28 checks reported OK; extracted executable and right.sprx byte-match build inputs.
 - Official Linux portable client v8.1.18 --version and --info completed on x86-64 build host; no folding started.
 - No physical PS4 available: package install, dialog rendering, native numerical test, report write, Linux boot, assignment, work-unit completion and GPU support remain untested.
+
+## Emulation infrastructure update
+- QEMU 10.0.13: all three feature profiles PASS; no AVX2 was reported; maximum energy drift 1.00000002e-06.
+- Ten validator unit tests PASS.
+- Native baseline x86-64/Jaguar-tuned production and emulator-only stages compile/link/convert. Rebuilt local PKG 28 integrity checks PASS (not a new release).
+- shadPS4 v0.21.0: recognized application metadata and initialized HLE; no guest report due to Vulkan presentation failure. Result NOT VERIFIED. Runner returned nonzero as intended.
+- GitHub Actions workflow configured; GitHub run itself not yet verified.

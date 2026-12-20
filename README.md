@@ -11,6 +11,12 @@ milestone for investigating a native PlayStation 4 Folding@home port.
 
 Clone: `git clone https://github.com/kidseib/FoldPS4.git`
 
+## Test without a PS4
+
+See [emulation and automated testing](docs/EMULATION.md). Run `make test-qemu`
+for offline CPU feature checks and `make shad-smoke-stage` to build a
+separate emulator-only test. shadPS4 guest execution is not yet verified.
+
 ## Try the native build
 
 1. Enable your existing GoldHEN on the PS4 (target test: firmware 14.02).

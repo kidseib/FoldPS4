@@ -7,25 +7,53 @@ TITLE := FoldPS4 Diagnostic
 TITLE_ID := FOLD00001
 CONTENT_ID := IV0000-FOLD00001_00-FOLDPS4ALPHA0001
 VERSION := 00.01
-CFLAGS_PS4 := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -O2 -ffp-contract=off -fno-fast-math -isysroot $(SDK) -isystem $(SDK)/include
-.PHONY: host test ps4 clean
+# Baseline x86-64 ISA lets the probe check OS AVX support before future optional dispatch.
+CPU_FLAGS := -march=x86-64 -mtune=btver2
+PYTHON ?= python3
+QEMU ?= qemu-x86_64
+CFLAGS_PS4 := $(CPU_FLAGS) --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -O2 -ffp-contract=off -fno-fast-math -isysroot $(SDK) -isystem $(SDK)/include
+.PHONY: host test test-qemu test-tools ps4 shad-stage shad-smoke-stage clean
 host: build/probe
-build/probe: src/host.c src/probe.c src/probe.h
+build/probe: src/host.c src/probe.c src/probe.h Makefile
 	mkdir -p build
-	$(CC_HOST) -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host.c src/probe.c -o $@
+	$(CC_HOST) $(CPU_FLAGS) -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host.c src/probe.c -o $@
 test: host
 	./build/probe
+test-tools:
+	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'
+build/probe-qemu: src/host.c src/probe.c src/probe.h Makefile
+	mkdir -p build
+	$(CC_HOST) $(CPU_FLAGS) -static -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host.c src/probe.c -o $@
+test-qemu: build/probe-qemu test-tools
+	$(PYTHON) tools/test-qemu.py --qemu "$(QEMU)" --binary build/probe-qemu
 ps4: $(CONTENT_ID).pkg
-build/probe.o: src/probe.c src/probe.h
+build/probe.o: src/probe.c src/probe.h Makefile
 	mkdir -p build
 	$(PS4_CC) $(CFLAGS_PS4) -c $< -o $@
-build/ps4.o: src/ps4.c src/probe.h
+build/ps4.o: src/ps4.c src/probe.h Makefile
 	mkdir -p build
 	$(PS4_CC) $(CFLAGS_PS4) -c $< -o $@
 build/fold.elf: build/probe.o build/ps4.o
 	$(PS4_LD) -m elf_x86_64 -pie --script $(SDK)/link.x --eh-frame-hdr -L$(SDK)/lib $^ -lc -lkernel -lSceMsgDialog -lSceCommonDialog -lSceSysmodule $(SDK)/lib/crt1.o -o $@
-eboot.bin: build/fold.elf
+eboot.bin build/fold.oelf &: build/fold.elf
 	$(BIN)/create-fself -in=$< -out=build/fold.oelf --eboot eboot.bin --paid 0x3800000000000011
+# Developer-only emulator stage, not a new PKG.
+shad-stage: build/fold.oelf sce_sys/param.sfo sce_sys/icon0.png
+	mkdir -p build/shad/FOLD00001/sce_sys
+	cp build/fold.oelf build/shad/FOLD00001/eboot.bin
+	cp sce_sys/param.sfo sce_sys/icon0.png build/shad/FOLD00001/sce_sys/
+build/shad_smoke.o: src/shad_smoke.c src/probe.h Makefile
+	mkdir -p build
+	$(PS4_CC) $(CFLAGS_PS4) -c $< -o $@
+build/smoke.elf: build/probe.o build/shad_smoke.o
+	$(PS4_LD) -m elf_x86_64 -pie --script $(SDK)/link.x --eh-frame-hdr -L$(SDK)/lib $^ -lc -lkernel $(SDK)/lib/crt1.o -o $@
+build/smoke.oelf: build/smoke.elf
+	mkdir -p build/shad-smoke/FOLD00001
+	$(BIN)/create-fself -in=$< -out=$@ --eboot build/shad-smoke/FOLD00001/smoke.self --paid 0x3800000000000011
+shad-smoke-stage: build/smoke.oelf sce_sys/param.sfo sce_sys/icon0.png
+	mkdir -p build/shad-smoke/FOLD00001/sce_sys
+	cp build/smoke.oelf build/shad-smoke/FOLD00001/eboot.bin
+	cp sce_sys/param.sfo sce_sys/icon0.png build/shad-smoke/FOLD00001/sce_sys/
 sce_sys/about/right.sprx:
 	mkdir -p sce_sys/about
 	cp $(SDK)/samples/dialogs/sce_sys/about/right.sprx $@

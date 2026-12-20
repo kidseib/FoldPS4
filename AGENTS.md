@@ -1,6 +1,6 @@
 # FoldPS4 — agent instructions
 
-Read README.md, docs/HANDOFF.md, docs/ROADMAP.md and tests/QA.md before editing.
+Read README.md, docs/HANDOFF.md, docs/ROADMAP.md, docs/EMULATION.md and tests/QA.md before editing.
 The authoritative repository is https://github.com/kidseib/FoldPS4. Work on the
 latest commit, inspect pending changes, avoid overwriting collaborators' work.
 
@@ -24,7 +24,9 @@ consent and safe pause/finish/checkpoint behavior. No PC needed after install.
   upstream dependencies and appropriate GPL-compatible licensing.
 
 ## Working agreement
-- Start with `make test` (Linux x86-64); use `make ps4` when SDK is installed.
+- Start with `make test test-tools test-qemu` (Linux x86-64/QEMU 10.x);
+  use `make ps4` when SDK is installed. See docs/EMULATION.md for shadPS4.
+- Emulator and host tests are not actual console hardware verification.
 - Preserve title ID FOLD00001 / content ID IV0000-FOLD00001_00-FOLDPS4ALPHA0001
   unless agreed migration. Increment version for releases.
 - Keep source, build scripts, diagnostics, QA and docs in Git. Keep generated

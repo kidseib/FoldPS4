@@ -13,8 +13,8 @@ SAMPLE_MODULES := sce_module/libc.prx sce_module/libSceFios2.prx
 CPU_FLAGS := -march=x86-64 -mtune=btver2
 PYTHON ?= python3
 QEMU ?= qemu-x86_64
-CFLAGS_PS4 := -DFOLD_CONSERVATIVE $(CPU_FLAGS) --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -O2 -ffp-contract=off -fno-fast-math -isysroot $(SDK) -isystem $(SDK)/include
-.PHONY: host test test-conservative test-qemu test-tools ps4 shad-stage shad-smoke-stage clean
+CFLAGS_PS4 := -DFOLD_CONSERVATIVE -DFOLD_PS4=1 $(CPU_FLAGS) --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -O2 -ffp-contract=off -fno-fast-math -isysroot $(SDK) -isystem $(SDK)/include
+.PHONY: host test test-conservative test-qemu test-tools test-lj ps4 shad-stage shad-smoke-stage shad-physics-stage clean
 host: build/probe
 build/probe: src/host.c src/probe.c src/probe.h Makefile
 	mkdir -p build
@@ -31,6 +31,12 @@ test-conservative:
 	$(PYTHON) -c "import runpy; runpy.run_path('tools/test-shadps4.py')['validate_report'](open('build/probe-conservative.txt').read())"
 test-tools:
 	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'
+build/lj-host: src/host_lj.c src/lj.c src/lj.h Makefile
+	mkdir -p build
+	$(CC_HOST) $(CPU_FLAGS) -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host_lj.c src/lj.c -o $@
+test-lj: build/lj-host
+	./build/lj-host > build/lj-host.txt
+	$(PYTHON) tools/test-lj.py --report build/lj-host.txt
 build/probe-qemu: src/host.c src/probe.c src/probe.h Makefile
 	mkdir -p build
 	$(CC_HOST) $(CPU_FLAGS) -static -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host.c src/probe.c -o $@
@@ -64,6 +70,21 @@ shad-smoke-stage: build/smoke.oelf sce_sys/param.sfo sce_sys/icon0.png
 	mkdir -p build/shad-smoke/FOLD00001/sce_sys
 	cp build/smoke.oelf build/shad-smoke/FOLD00001/eboot.bin
 	cp sce_sys/param.sfo sce_sys/icon0.png build/shad-smoke/FOLD00001/sce_sys/
+build/lj.o: src/lj.c src/lj.h Makefile
+	mkdir -p build
+	$(PS4_CC) $(CFLAGS_PS4) -c $< -o $@
+build/shad_physics.o: src/shad_physics.c src/lj.h Makefile
+	mkdir -p build
+	$(PS4_CC) $(CFLAGS_PS4) -c $< -o $@
+build/physics.elf: build/lj.o build/shad_physics.o
+	$(PS4_LD) -m elf_x86_64 -pie --script $(SDK)/link.x --eh-frame-hdr -L$(SDK)/lib $^ -lc -lkernel $(SDK)/lib/crt1.o -o $@
+build/physics.oelf: build/physics.elf
+	mkdir -p build/shad-physics/FOLD00001
+	$(BIN)/create-fself -in=$< -out=$@ --eboot build/shad-physics/FOLD00001/physics.self --paid 0x3800000000000011
+shad-physics-stage: build/physics.oelf sce_sys/param.sfo sce_sys/icon0.png
+	mkdir -p build/shad-physics/FOLD00001/sce_sys
+	cp build/physics.oelf build/shad-physics/FOLD00001/eboot.bin
+	cp sce_sys/param.sfo sce_sys/icon0.png build/shad-physics/FOLD00001/sce_sys/
 sce_sys/about/right.sprx:
 	mkdir -p sce_sys/about
 	cp $(SDK)/samples/dialogs/sce_sys/about/right.sprx $@

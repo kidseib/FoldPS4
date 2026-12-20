@@ -3,6 +3,17 @@
 #include <string.h>
 #include <time.h>
 
+/* OpenOrbis musl exposes Linux clock ids (CLOCK_MONOTONIC == 1), but Orbis
+   clock_gettime expects Orbis clock ids (ORBIS_CLOCK_MONOTONIC == 4).  Using
+   clock id 1 on Orbis returns virtual/CPU time (and zero under shadPS4 HLE),
+   which made the elapsed-time field report 0.000 s.  The host build keeps
+   the standard POSIX constant.  Real-console confirmation is still pending. */
+#ifdef FOLD_PS4
+#define FOLD_CLOCK_MONOTONIC 4
+#else
+#define FOLD_CLOCK_MONOTONIC CLOCK_MONOTONIC
+#endif
+
 #ifndef FOLD_CONSERVATIVE
 static void cpu(unsigned leaf, unsigned sub, unsigned *a, unsigned *b, unsigned *c, unsigned *d) {
     __asm__ volatile("cpuid" : "=a"(*a), "=b"(*b), "=c"(*c), "=d"(*d) : "a"(leaf), "c"(sub));
@@ -45,7 +56,7 @@ void fold_probe_observed(FoldProbe *p, FoldStage stage) {
     double x=1.0,v=0.0,dt=0.002, maxerr=0.0;
 #ifndef FOLD_CONSERVATIVE
     struct timespec start={0},end={0};
-    int clock_ok=clock_gettime(CLOCK_MONOTONIC,&start)==0;
+    int clock_ok=clock_gettime(FOLD_CLOCK_MONOTONIC,&start)==0;
 #endif
     p->steps=2000000;
     if(stage) stage("numeric loop begin",0);
@@ -60,7 +71,7 @@ void fold_probe_observed(FoldProbe *p, FoldStage stage) {
     }
     if(stage) stage("numeric loop completed",finite);
 #ifndef FOLD_CONSERVATIVE
-    if(clock_gettime(CLOCK_MONOTONIC,&end)==0 && clock_ok) p->seconds=elapsed(start,end);
+    if(clock_gettime(FOLD_CLOCK_MONOTONIC,&end)==0 && clock_ok) p->seconds=elapsed(start,end);
 #endif
     p->max_energy_error=maxerr;
 #ifdef FOLD_CONSERVATIVE

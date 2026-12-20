@@ -33,7 +33,7 @@ test-tools:
 	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'
 build/lj-host: src/host_lj.c src/lj.c src/lj.h Makefile
 	mkdir -p build
-	$(CC_HOST) $(CPU_FLAGS) -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host_lj.c src/lj.c -o $@
+	$(CC_HOST) $(CPU_FLAGS) -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host_lj.c src/lj.c -o $@ -lm
 test-lj: build/lj-host
 	./build/lj-host > build/lj-host.txt
 	$(PYTHON) tools/test-lj.py --report build/lj-host.txt

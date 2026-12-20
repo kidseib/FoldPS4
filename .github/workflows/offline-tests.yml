@@ -14,7 +14,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install host test dependencies
         run: apt-get update && apt-get install -y --no-install-recommends build-essential python3 qemu-user
-      - name: Host diagnostic and test harness
-        run: make test test-conservative test-tools test-lj
+      - name: Host diagnostic
+        run: make test
+      - name: Conservative recovery variant
+        run: make test-conservative
+      - name: Validator unit tests
+        run: make test-tools
+      - name: Lennard-Jones host kernel check
+        run: make test-lj
       - name: QEMU feature profile matrix
         run: make test-qemu

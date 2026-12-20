@@ -1,0 +1,8 @@
+FoldPS4 alpha 0.1 - OFFLINE diagnostic
+CPU: AuthenticAMD family 25 model 17 stepping 1
+SSE2: yes | SSE4.1: yes
+AVX CPU: yes | AVX OS: yes | AVX2: yes
+Velocity-Verlet local test: PASS
+Steps: 2000000 | Time: 0.008 s
+Max relative energy error: 1.00000002e-06
+No network, work units, or scientific submissions.

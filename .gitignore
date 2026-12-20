@@ -1,0 +1,9 @@
+/build/
+/eboot.bin
+/pkg.gp4
+/*.pkg
+/sce_sys/param.sfo
+/sce_sys/about/right.sprx
+/core
+/core.*
+*.tmp

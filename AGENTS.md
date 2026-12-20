@@ -1,0 +1,36 @@
+# FoldPS4 — agent instructions
+
+Read README.md, docs/HANDOFF.md, docs/ROADMAP.md and tests/QA.md before editing.
+The authoritative repository is https://github.com/kidseib/FoldPS4. Work on the
+latest commit, inspect pending changes, avoid overwriting collaborators' work.
+
+## Mission
+Build an unofficial open-source native PS4 homebrew client that genuinely
+contributes accepted scientific workloads to Folding@home. End goal: installable
+GoldHEN PKG, gamepad UI, CPU folding first, optional validated GPU folding, user
+consent and safe pause/finish/checkpoint behavior. No PC needed after install.
+
+## Non-negotiable research integrity
+- Alpha 0.1 is an OFFLINE diagnostic, not actual folding.
+- Never disable or bypass the upstream core SHA256, certificate, signature or
+  work-unit validation. Never spoof a platform or submit test results to live
+  scientific workloads. Use upstream-approved signed cores and test assignments.
+- Never invent successful on-console tests, accepted WUs, points or benchmarks.
+- A diagnostic test passing does not validate molecular dynamics.
+- No unattended computation by default. Explicit consent, conservative CPU limits,
+  stop/pause, safe shutdown; verify thermal monitoring before prolonged tests.
+- Never require users to upgrade firmware merely for this app, collect credentials
+  or ship copyrighted proprietary SDK/runtime files. Use OpenOrbis, official
+  upstream dependencies and appropriate GPL-compatible licensing.
+
+## Working agreement
+- Start with `make test` (Linux x86-64); use `make ps4` when SDK is installed.
+- Preserve title ID FOLD00001 / content ID IV0000-FOLD00001_00-FOLDPS4ALPHA0001
+  unless agreed migration. Increment version for releases.
+- Keep source, build scripts, diagnostics, QA and docs in Git. Keep generated
+  binaries out of Git; publish verified PKGs as pre-release assets.
+- Test changes, report actual command outcomes, list untested scenarios.
+- Update docs/HANDOFF.md and docs/ROADMAP.md with changes, blockers, exact
+  next actions and commit/build identifiers before ending each run.
+- For time-boxed local agents, stop starting work at 100 minutes, checkpoint,
+  verify and safely hand off by 110 minutes.

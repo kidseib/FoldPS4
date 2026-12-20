@@ -1,0 +1,49 @@
+Verifying official binary can start on this Linux installation...
+8.1.18
+***************************** Folding@home Client ******************************
+    Version: 8.1.18
+     Author: Joseph Coffland <joseph@cauldrondevelopment.com>
+        Org: foldingathome.org
+  Copyright: 2023 foldingathome.org
+   Homepage: https://foldingathome.org/
+    License: https://www.gnu.org/licenses/gpl-3.0.txt
+       Date: Apr 18 2023
+       Time: 12:09:09
+   Revision: 80a3d5eb8f60f7833de2954087682958b511895c
+     Branch: master
+   Compiler: GNU 10.2.1 20210110
+    Options: -faligned-new -std=c++17 -fsigned-char -ffunction-sections
+             -fdata-sections -O3 -funroll-loops -fno-pie
+   Platform: linux 5.10.0-16-cloud-amd64
+       Bits: 64
+       Mode: Release
+       Args: --info
+************************************ CBang *************************************
+    Version: 1.7.2
+     Author: Joseph Coffland <joseph@cauldrondevelopment.com>
+        Org: Cauldron Development LLC
+  Copyright: Cauldron Development LLC, 2003-2023
+   Homepage: https://cauldrondevelopment.com/
+    License: GPL 2+
+       Date: Apr 14 2023
+       Time: 16:26:30
+   Revision: ac8bbdd5bb93c01679a881f5962fed800bf29e58
+     Branch: master
+   Compiler: GNU 10.2.1 20210110
+    Options: -faligned-new -std=c++17 -fsigned-char -ffunction-sections
+             -fdata-sections -O3 -funroll-loops -fno-pie -fPIC
+   Platform: linux 5.10.0-16-cloud-amd64
+       Bits: 64
+       Mode: Release
+************************************ System ************************************
+        CPU: AMD EPYC 9V74 80-Core Processor
+     CPU ID: AuthenticAMD Family 25 Model 17 Stepping 1
+       CPUs: 9
+     Memory: 9.73GiB
+Free Memory: 8.43GiB
+    Threads: POSIX_THREADS
+ OS Version: 6.18
+Has Battery: false
+ On Battery: false
+********************************************************************************
+Preflight finished. No work unit requested.

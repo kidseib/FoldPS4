@@ -15,7 +15,12 @@ Clone: `git clone https://github.com/kidseib/FoldPS4.git`
 
 See [emulation and automated testing](docs/EMULATION.md). Run `make test-qemu`
 for offline CPU feature checks and `make shad-smoke-stage` to build a
-separate emulator-only test. shadPS4 guest execution is not yet verified.
+separate emulator-only test. On Windows with LLVM 19 and OpenOrbis v0.5.4, use
+`python tools/build-ps4-windows.py --pkg` and
+`python tools/test-shadps4-windows.py --emulator <shadPS4.exe>` (add
+`--kind physics` for the offline Lennard-Jones kernel check).
+shadPS4 v0.21.0 on a desktop RTX 3080 ran the smoke, physics and dialog stages
+successfully; that is emulator evidence only, not physical PS4 success.
 
 ## Hardware status
 

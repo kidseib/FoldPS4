@@ -1,5 +1,78 @@
 # Agent handoff — 2026-12-19 / Alpha 0.3 runtime-recovery candidate
 
+## Local Windows session — shadPS4 desktop + offline LJ kernel (2026-12-19/20)
+
+Working copy: F:\AI\FoldPS4 on Windows 11, Ryzen 5 7600, RTX 3080 10 GB,
+32 GB RAM. Commits this session: 23a95d0 and a263128 (rebased onto the
+owners' 5d36a28/00f63a9; their work was kept). CI run 50581176957 for a263128
+passed all steps (Debian 13). Upstream request draft: docs/UPSTREAM_REQUEST.md
+(not sent by the agent).
+
+### Setup completed (outside Git)
+- shadPS4 v0.21.0 official win64 SDL release at F:\AI\shadPS4\shadPS4.exe.
+- LLVM 19.1.7 win64 and OpenOrbis v0.5.4 archive `toolchain-llvm-18.tar.gz`
+  (SHA256 3c7cd5bb...4526) extracted under F:\AI\llvm19 and F:\AI\openorbis.
+  PkgTool.Core.dll runs via dotnet 6 with DOTNET_ROLL_FORWARD=Major.
+- New tools/sources: tools/build-ps4-windows.py (--pkg builds full local PKG),
+  tools/test-shadps4-windows.py (isolated portable profiles; kinds smoke,
+  physics), tools/test-lj.py, src/lj.c/.h, src/shad_physics.c, src/host_lj.c,
+  tests/test_lj_validator.py, tests/test_windows_tools.py; Makefile targets
+  test-lj and shad-physics-stage; CI runs test-conservative and test-lj.
+  Unit tests: 26 pass on Windows Python.
+
+### Verified this session (raw details in tests/shadps4-windows.txt,
+### tests/windows-build.txt, tests/ci-a263128.txt)
+- shadPS4 0.21.0 on the real GPU (RTX 3080, driver 621.47.0.0, Vulkan
+  1.4.357) ran all three emulator stages:
+  - smoke (Alpha 0.3 conservative): PASS, guest status 0.
+  - physics: PASS, LJ 12-6 13-atom cluster, 20,000 steps, drift
+    2.42095215e-10, FD force rel error 6.31800257e-09, initial energy
+    -44.2538930408 matches independent Python reference -44.25389304076215;
+    checkpoint at 10,000 steps reloaded from text and continued 10,000 steps
+    matches the continuous run with position and energy error 0.
+  - dialog (build/shad/FOLD00001): owner clicked Yes and OK; launch log shows
+    the full dialog/probe/save sequence ending `exiting: 0`; compatibility.txt
+    written. The console CE-34878-0 did not reproduce in shadPS4; that is
+    emulator evidence only and does not clear Alpha 0.3 on hardware.
+- Clock compatibility: OpenOrbis musl clock id 1 is Linux CLOCK_MONOTONIC but
+  shadPS4 treats 1 as virtual CPU time and 4 as ORBIS_CLOCK_MONOTONIC. Before
+  fix Time was 0.000 s; with id 4 for FOLD_PS4 builds Time was 0.007 s.
+  Current PS4 builds define FOLD_CONSERVATIVE (timing/flags deferred). Clock id
+  4 is untested on real console.
+- Windows local PKG: 6,619,136 bytes, SHA256 f7764143...9d3a50, pkg_validate
+  28/28 OK. Local build only, not a release, not published; differs from the
+  Debian-built Alpha 0.3 candidate hash because toolchains/paths differ.
+- Tests: 23 Python unit tests pass on Windows; GitHub Actions run
+  50581176957 (commit a263128) passed host test, conservative test, 23 unit
+  tests, LJ host check and the 3-profile QEMU matrix on Debian 13. Local QEMU
+  was not possible (no WSL/Docker/qemu-x86_64 on this PC).
+- shadPS4 quirks: first launch in a fresh portable profile stalls after
+  `Run:` and the second launch works (runner does a warm-up attempt); after
+  guest exit(0) shadPS4 exits with process code 0x80000003 and prints
+  `Exiting with status code 0`.
+
+### Still blocked / needs owner or console
+- Owner must test the Alpha 0.3 candidate on the GoldHEN 14.02 PS4 and
+  retrieve /data/FoldPS4/alpha-0.3-launch.txt and compatibility.txt via FTP.
+  No physical console result was produced in this session.
+- Real folding remains gated on upstream: send docs/UPSTREAM_REQUEST.md
+  (test assignment environment, signed Orbis CPU core distribution, core ABI
+  and reference validation). No live work units were fetched or submitted.
+- Graphical dialog text quality in shadPS4 was not assessed (missing system
+  font warning); the flow itself completed.
+
+### Next actions
+1. Read the owner's Alpha 0.3 launch log and compatibility.txt. On a crash,
+   isolate the last startup_log marker (docs/RUNTIME_RECOVERY.md). On success,
+   restore CPUID/AVX-OS check, timing (clock id 4) and float formatting one at
+   a time with console evidence.
+2. Have the owner send docs/UPSTREAM_REQUEST.md; keep all network/protocol work
+   offline until upstream guidance and signed cores exist.
+3. Extend offline numerical validation (e.g. LJ kernel checkpoint/restart or
+   deterministic seed cases) without presenting it as Folding@home science.
+4. Add the LJ check to the installable PKG only after an Alpha 0.3 hardware
+   pass; keep title ID FOLD00001 and content ID IV0000-FOLD00001_00-FOLDPS4ALPHA0001.
+
 ## Testing infrastructure update — 2026-12-19
 
 See docs/EMULATION.md for the setup and tests. QEMU 10.0.13 passed three offline

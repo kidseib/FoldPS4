@@ -33,3 +33,32 @@
   CPUID nor XGETBV and has no clock import. Native report uses integer formatting.
 - 28 package checks passed; four extracted files byte-match inputs.
 - Alpha 0.3 real console test pending; no emulator guest execution proven.
+
+## Windows desktop shadPS4 and offline LJ kernel update (2026-12-19)
+- Tools added: tools/build-ps4-windows.py, tools/test-shadps4-windows.py,
+  tools/test-lj.py, src/lj.c/.h, src/shad_physics.c, src/host_lj.c;
+  Makefile test-lj + shad-physics-stage; CI runs test-conservative and test-lj.
+- Windows build (LLVM 19.1.7 + OpenOrbis v0.5.4 Windows tools): all three
+  emulator stages compile; local PKG 6,619,136 bytes SHA256
+  f776414361b76b371e798082092eb85ad0bb7f4486a658cf32d25166989d3a50 passes
+  pkg_validate 28/28 OK. Not a release; PKG not replaced.
+- shadPS4 v0.21.0 on Windows 11 + RTX 3080 (Vulkan 1.4.357):
+  smoke stage PASS (Alpha 0.3 conservative report, guest status 0);
+  physics stage PASS (LJ 12-6, 20,000 steps, drift 2.42095215e-10,
+  FD force rel error 6.31800257e-09, initial energy matches Python reference;
+  checkpoint at 10,000 steps + reload + 10,000 steps matches continuous run
+  with position and energy error 0);
+  dialog stage (Alpha 0.3 source) completed Yes/OK flow, wrote
+  alpha-0.3-launch.txt and compatibility.txt, guest status 0. Emulator
+  evidence only; not physical PS4 and not a validation of folding science.
+- Clock compatibility: non-conservative probe reported Time 0.000 s with
+  clock id 1; clock id 4 (ORBIS_CLOCK_MONOTONIC) gave 0.007 s. Console
+  confirmation pending; conservative build defers timing.
+- Unit tests: 26 PASS on Windows Python after adding checkpoint/restart
+  validator cases (23 at the earlier CI run).
+- GitHub Actions run 50581176957 for commit a263128 PASS on Debian 13:
+  host diagnostic, conservative variant, 23 validator tests, LJ host kernel
+  check, QEMU feature matrix (3 profiles). Local QEMU not available on the
+  Windows host (no WSL/Docker/qemu-x86_64).
+- Details: tests/shadps4-windows.txt, tests/windows-build.txt,
+  tests/ci-a263128.txt. Physical PS4 Alpha 0.3 retest remains pending.

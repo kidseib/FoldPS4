@@ -1,0 +1,23 @@
+Regression and QEMU reproduction - 2026-12-19
+============================================
+Commit a263128 (main). GitHub Actions run 50581176957:
+https://github.com/kidseib/FoldPS4/actions/runs/50581176957
+Runner: ubuntu-latest container debian:13, job host-and-qemu, conclusion success.
+Steps (all success):
+  Install host test dependencies (build-essential python3 qemu-user)
+  Host diagnostic                       (make test)
+  Conservative recovery variant         (make test-conservative)
+  Validator unit tests                  (make test-tools, 23 tests)
+  Lennard-Jones host kernel check       (make test-lj)
+  QEMU feature profile matrix           (make test-qemu, 3 CPU profiles)
+Local Windows Python run of the same unit tests: 23 tests OK.
+
+Earlier failed CI run 50580928212 (commit 23a95d0): host step exited 2 because
+the GCC host build of src/lj.c needed -lm for __builtin_sqrt; fixed in a263128.
+No QEMU matrix ran in that failed run.
+
+Local QEMU limitation on the owner's PC:
+  No WSL, Docker/Podman or Windows qemu-x86_64 binary is installed.
+  QEMU CPU compatibility profiles were therefore reproduced only through the
+  Debian 13 GitHub Actions job, not on the local Windows machine.
+  QEMU results remain Linux guest evidence, not PS4 hardware validation.

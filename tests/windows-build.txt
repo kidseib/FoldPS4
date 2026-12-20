@@ -1,0 +1,35 @@
+Windows native build verification - 2026-12-19
+==============================================
+Toolchain: LLVM 19.1.7 win64 (official LLVM-19.1.7-win64.exe; clang, ld.lld)
+SDK: OpenOrbis PS4Toolchain v0.5.4, Linux+Windows archive
+  toolchain-llvm-18.tar.gz
+  SHA256 3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526
+Runtime for PkgTool.Core.dll: .NET 6.0.428 with DOTNET_ROLL_FORWARD=Major
+  (PkgTool.Core targets .NET Core 3.0; no system runtime was changed)
+
+Command:
+  set OO_PS4_TOOLCHAIN=<OpenOrbis/PS4Toolchain>
+  set LLVM_BIN=<llvm19/bin>
+  python tools/build-ps4-windows.py --pkg
+
+Result: Windows PS4 stage build OK
+Stages:
+  build/shad/FOLD00001 (fold.oelf, Alpha 0.3 conservative diagnostic)
+  build/shad-smoke/FOLD00001 (smoke.oelf, emulator-only smoke)
+  build/shad-physics/FOLD00001 (physics.oelf, emulator-only LJ kernel check)
+Package (local build, not a release, not published):
+  IV0000-FOLD00001_00-FOLDPS4ALPHA0001.pkg
+  size 6619136 bytes
+  SHA256 f776414361b76b371e798082092eb85ad0bb7f4486a658cf32d25166989d3a50
+  Includes sce_module/libc.prx and sce_module/libSceFios2.prx from the
+  official OpenOrbis v0.5.4 dialogs sample, matching the Makefile.
+pkg_validate (PkgTool.Core.dll pkg_validate):
+  28 [OK] lines, 0 non-OK lines, exit 0.
+  Checks include Limit PKG Size, content/game/header/param digests, PFS
+  image digest, body digest, SC entries hashes, PKG header digest/signature
+  and Debug RIF signature.
+Note: This Windows-built PKG hash differs from the Debian-built Alpha 0.3
+  candidate (42a1fc58edc8385a68eb7aec26c763ba51b0c9feec2239c0870b1223b6b00a7c);
+  the candidate was not replaced. Tools differ in build host/paths; byte
+  equality was not claimed or tested.
+Physical PS4 installation/launch of this Windows build: NOT TESTED.

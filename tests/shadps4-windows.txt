@@ -1,0 +1,108 @@
+shadPS4 v0.21.0 desktop verification - Windows 11, 2026-12-19
+============================================================
+Emulator: shadps4-win64-sdl-0.21.0.zip from the official GitHub release
+Host: AMD Ryzen 5 7600, 32 GB RAM, NVIDIA GeForce RTX 3080 10 GB
+Vulkan device chosen by shadPS4: NVIDIA GeForce RTX 3080
+  Driver 621.47.0.0, Vulkan 1.4.357, instance extensions VK_KHR_win32_surface,
+  VK_KHR_surface, VK_EXT_debug_utils; 2 physical devices found.
+Build: LLVM 19.1.7 win64 (clang, ld.lld) + OpenOrbis PS4Toolchain v0.5.4
+  (toolchain-llvm-18.tar.gz, SHA256
+  3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526)
+  built by tools/build-ps4-windows.py. Emulator-only stages, not a PKG.
+Note: shadPS4 executes guest x86 on the host CPU and implements console APIs;
+it does not emulate GoldHEN 14.02, Jaguar, PS4 thermals or PS4 memory timing.
+This is emulator evidence, not physical console verification.
+
+1. Smoke stage: build/shad-smoke/FOLD00001 (Alpha 0.3 conservative build)
+   Command: python tools/test-shadps4-windows.py --emulator <shadPS4.exe>
+   Fresh isolated portable profile, /data/foldps4-emulator-smoke.txt:
+     FoldPS4 alpha 0.3 - OFFLINE diagnostic
+     CPU flags / AVX OS support: deferred (not measured)
+     Velocity-Verlet local test: PASS
+     Steps: 2000000 | Time: not measured
+     Max relative energy error: 0.000001000
+     No network, work units, or scientific submissions.
+   Guest printed FOLDPS4_EMULATOR_SMOKE_PASS and "Exiting with status code 0".
+   Runner result PASS.
+
+2. Physics stage: build/shad-physics/FOLD00001 (offline LJ kernel)
+   Command: python tools/test-shadps4-windows.py --kind physics --emulator <shadPS4.exe>
+   Fresh isolated portable profile, /data/foldps4-emulator-physics.txt:
+     FoldPS4 offline physics kernel check - Lennard-Jones 12-6 (reduced units)
+     Not a Folding@home core, work unit, or scientific submission.
+     Dimer equilibrium energy error: 0
+     Dimer force error: 2.37383105e-15
+     Finite-difference force max rel error: 6.31800257e-09
+     Net force magnitude: 2.48253415e-16
+     Atoms: 13 | Steps: 20000 | dt: 0.00005
+     Initial energy: -44.2538930408
+     Final energy: -44.2538930445
+     Max relative energy drift: 2.42095215e-10
+     Checkpoint restart max position error: 0
+     Checkpoint restart energy error: 0
+     Elapsed: 0.008 s
+     Result: PASS
+   Independent Python reference energy for the same 13-atom icosahedron
+   (edge 1.13, reduced units): -44.25389304076215.
+   Checkpoint test: 10,000 steps, save positions/velocities as 17-digit text,
+   reload into a fresh state, run 10,000 more steps; final positions and total
+   energy match the continuous 20,000-step run exactly (error 0).
+   Runner result PASS.
+
+3. Dialog stage: build/shad/FOLD00001 (Alpha 0.3 runtime-recovery source)
+   The owner clicked Yes in the consent dialog and OK in the result dialog.
+   /data/FoldPS4/alpha-0.3-launch.txt:
+     main entered: 0
+     message dialog module: 0
+     common dialog: 0
+     dialog initialize: 0
+     dialog open: 0
+     dialog finished: 3
+     get result begin: 0
+     get result returned: 0
+     button ID: 1
+     dialog terminate: 0
+     consent dialog: 1
+     probe begin: 0
+     CPU feature instructions skipped: 0
+     numeric loop begin: 0
+     numeric loop completed: 1
+     numeric evaluation: 1
+     report format begin: 0
+     report format done: 250
+     report saved: 1
+     result dialog begin: 0
+     dialog initialize: 0
+     dialog open: 0
+     dialog finished: 3
+     get result begin: 0
+     get result returned: 0
+     button ID: 1
+     dialog terminate: 0
+     exiting: 0
+   /data/FoldPS4/compatibility.txt: same conservative report as the smoke stage.
+   Guest log shows "Exiting with status code 0".
+   The console CE-34878-0 crash after Yes did NOT reproduce under shadPS4.
+   This does not clear Alpha 0.3 on hardware.
+   shadPS4 warns "No dumped system fonts, expect missing text or instability";
+   dialog flow completed, visual font quality was not programmatically checked.
+
+4. Clock compatibility finding (non-conservative probe build)
+   OpenOrbis musl exposes Linux clock ids (CLOCK_MONOTONIC == 1), while shadPS4
+   time.cpp maps Orbis clock ids (ORBIS_CLOCK_MONOTONIC == 4); id 1 is
+   ORBIS_CLOCK_VIRTUAL (getrusage, returned zero).
+   - Before fix: "Steps: 2000000 | Time: 0.000 s", report PASS.
+   - With clock id 4 for FOLD_PS4 builds: "Steps: 2000000 | Time: 0.007 s".
+   - Earlier host-CPU report (non-conservative): AuthenticAMD family 25 model 97
+     stepping 2, SSE2/SSE4.1/AVX/AVX-OS/AVX2 all yes (host CPU, not Jaguar).
+   The current PS4 Makefile adds -DFOLD_CONSERVATIVE, so probe CPU flags and
+   timing are deferred in Alpha 0.3 builds. Real-console clock id 4 is untested.
+
+5. shadPS4 0.21.0 quirks observed
+   - First launch inside a fresh portable "user" profile stalls after its
+     "Run:" line before mounting /app0; a second launch in the same profile
+     completes. The Windows runner does a short warm-up attempt.
+   - After the guest exits 0, shadPS4 prints "exit: Unreachable code!" and the
+     shadPS4 process returns 0x80000003 (STATUS_BREAKPOINT); the guest log line
+     says "Exiting with status code 0". The runner checks the report validator,
+     pass marker and guest exit line, and records the process code.

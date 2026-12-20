@@ -7,9 +7,15 @@ feature profiles; 10 validator tests passed. Both PS4 emulator stages build.
 shadPS4 v0.21.0 reaches HLE/Vulkan but cannot present in this cloud host; no native
 guest report yet. Rebuilt local PKG passes 28 checks; release remains Alpha 0.1.
 Next: run shad-smoke-stage with real desktop Vulkan and get the owner report.
-Do not substitute emulation for the physical test. CI workflow added; run
-status must be checked on GitHub. Offline network mocks are deferred until
+Do not substitute emulation for the physical test. First GitHub Actions run passed for commit
+368501c3ad1cb3f7f7847fefce93655f82191006 (https://github.com/kidseib/FoldPS4/actions/runs/50578487240). Offline network mocks are deferred until
 real transport code exists.
+
+## Local PC continuation
+
+Read [LOCAL_AGENT.md](LOCAL_AGENT.md) for the Windows/WSL/shadPS4-specific
+workflow and priorities. The owner intends to test the existing release
+on GoldHEN 14.02 soon; no physical report has been received yet.
 
 ## What exists today
 A real native PS4 executable and a 6,619,136-byte installable diagnostic FPKG

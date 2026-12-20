@@ -13,4 +13,4 @@
 - Ten validator unit tests PASS.
 - Native baseline x86-64/Jaguar-tuned production and emulator-only stages compile/link/convert. Rebuilt local PKG 28 integrity checks PASS (not a new release).
 - shadPS4 v0.21.0: recognized application metadata and initialized HLE; no guest report due to Vulkan presentation failure. Result NOT VERIFIED. Runner returned nonzero as intended.
-- GitHub Actions workflow configured; GitHub run itself not yet verified.
+- First GitHub Actions run completed successfully for commit 368501c3ad1cb3f7f7847fefce93655f82191006: https://github.com/kidseib/FoldPS4/actions/runs/50578487240.

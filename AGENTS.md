@@ -1,6 +1,6 @@
 # FoldPS4 — agent instructions
 
-Read README.md, docs/HANDOFF.md, docs/ROADMAP.md, docs/EMULATION.md and tests/QA.md before editing.
+Read README.md, docs/HANDOFF.md, docs/ROADMAP.md, docs/EMULATION.md, docs/LOCAL_AGENT.md and tests/QA.md before editing.
 The authoritative repository is https://github.com/kidseib/FoldPS4. Work on the
 latest commit, inspect pending changes, avoid overwriting collaborators' work.
 

@@ -90,7 +90,8 @@ as a proven application defect.
 
 The GitHub Actions workflow offline-tests.yml is designed to run host,
 validator and QEMU tests on Debian 13 on push/PR/manual dispatch. Inspect
-Actions for real run results; local results do not prove a GitHub run succeeded.
+Actions for current run results. The initial run for commit 368501c passed:
+https://github.com/kidseib/FoldPS4/actions/runs/50578487240.
 Native builds require OpenOrbis and are independently reproducible. A rebuilt
 local diagnostic package passed all 28 PkgTool integrity checks again; the
 existing published release is unchanged.

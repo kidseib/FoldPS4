@@ -6,7 +6,7 @@ milestone for investigating a native PlayStation 4 Folding@home port.
 
 ## Continue development
 
-**New coding agent?** Read [AGENTS.md](AGENTS.md), [Agent handoff](docs/HANDOFF.md),
+**New coding agent?** Read [AGENTS.md](AGENTS.md), [Local agent brief](docs/LOCAL_AGENT.md), [Agent handoff](docs/HANDOFF.md),
 [Roadmap](docs/ROADMAP.md), and [QA results](tests/QA.md).
 
 Clone: `git clone https://github.com/kidseib/FoldPS4.git`

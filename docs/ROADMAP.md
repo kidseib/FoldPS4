@@ -2,7 +2,8 @@
 
 | Milestone | Deliverables | Acceptance criteria |
 |---|---|---|
-| Alpha 0.2 — launch recovery | Correct sample packaging and add startup breadcrumbs | Built, static checks PASS; console retest pending |
+| Alpha 0.3 — runtime recovery | Isolate consent transition and conservative numeric test | Built, host/PKG checks PASS, hardware retest pending |
+| Alpha 0.2 — launch recovery | Correct sample packaging and add startup breadcrumbs | Install/launch/dialog PASS; crash CE-34878-0 on Yes |
 | Alpha 0.1 — diagnostic | Native offline CPU and numeric probe | Host PASS, PKG built and validated; physical load FAIL (corrupted data) |
 | Emulator infrastructure | QEMU feature checks, separate shadPS4 staging, automated runner | QEMU PASS (3 profiles), validator PASS (10 tests), initial GitHub Actions PASS, native stages compile; shadPS4 runtime blocked by cloud presentation; desktop test needed |
 | Alpha 0.2 — hardware validation | Native report, reliable dialog and error handling, platform capability matrix | Owner confirms install, launch, test, report, close on real PS4; record model/firmware |

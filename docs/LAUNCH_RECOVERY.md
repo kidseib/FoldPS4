@@ -47,3 +47,9 @@ needed to isolate packaging vs runtime. Capture shadPS4 guest logs on local
 Vulkan-capable desktop, but don't equate emulator success with real console
 success. Do not broaden privileges, change firmware or bypass scientific core
 integrity checks. Stop feature work until launch is demonstrated.
+
+
+## Subsequent physical result
+Owner confirmed Alpha 0.1 installation succeeded, then failure at launch.
+Alpha 0.2 installation, launch and consent dialog succeeded. Pressing Yes
+caused CE-34878-0. See RUNTIME_RECOVERY.md for the next diagnostic.

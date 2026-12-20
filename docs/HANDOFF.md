@@ -1,4 +1,4 @@
-# Agent handoff — 2026-12-19 / Alpha 0.2 launch-recovery candidate
+# Agent handoff — 2026-12-19 / Alpha 0.3 runtime-recovery candidate
 
 ## Testing infrastructure update — 2026-12-19
 
@@ -15,13 +15,16 @@ real transport code exists.
 
 Read [LOCAL_AGENT.md](LOCAL_AGENT.md) for the Windows/WSL/shadPS4-specific
 workflow and priorities. The owner reported Alpha 0.1 failed to load with a corrupted-data message.
-See LAUNCH_RECOVERY.md for the next test and evidence.
+Alpha 0.2 installed/launched and showed consent but Yes crashed CE-34878-0.
+See RUNTIME_RECOVERY.md for the next test and evidence.
 
 ## Latest hardware status
-- Alpha 0.1: physical load FAIL, owner reported corrupted data. Exact code and
-  install/launch boundary not confirmed.
-- Alpha 0.2: corrected packaging baseline, sample module inclusion, startup
-  log. Host and QEMU matrix pass, all 28 PKG checks pass. Physical retest pending.
+- Alpha 0.1: physical load FAIL, owner reported corrupted data. The owner confirmed installation succeeded; failed on launch.
+- Alpha 0.2: install PASS, launch PASS, consent dialog visible PASS; after
+  pressing Yes, application crash CE-34878-0. No numerical/report verification.
+- Alpha 0.3: conservative native numeric test, logs dialog lifecycle and
+  diagnostic stages. CPUID/XGETBV, float formatting and clock calls deferred
+  in native variant; host full probe remains available. Physical retest pending.
 - No real folding or network is implemented; prioritize launch before backend.
 - Original release remains intact; Alpha 0.2 is a separately delivered candidate.
 
@@ -78,7 +81,8 @@ native OS without compatibility validation.
 - Official Linux client 8.1.18 --version and --info PASS on development
   host only; no work units acquired. Use latest official version when testing.
 - Alpha 0.1 physical load FAIL (owner report; exact stage/code pending).
-  Alpha 0.2 install, launch, dialog, report, real Linux boot, core execution,
+  Alpha 0.2 install, launch and consent dialog PASS, crash on Yes. Alpha 0.3
+  runtime, report, real Linux boot, core execution,
   accepted work and thermal performance remain NOT VERIFIED.
 - User wants native PKG, not just a remote Web Control client or Linux-only
   workaround. Linux is only a feasibility baseline.
@@ -112,7 +116,7 @@ experimental work is sent to their servers. If approved core availability is
 blocked, document it honestly and advance offline platform compatibility.
 
 ## Next agent tasks, in order
-1. Retest Alpha 0.2; read owner hardware report and exact error code.
+1. Retest Alpha 0.3; request Alpha 0.2 and 0.3 startup logs from owner.
    Record actual result in docs/HANDOFF.md.
    If report unavailable, reproduce host build and improve robust error
    handling, native logs, bounded dialog timeout, and build automation.

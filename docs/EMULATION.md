@@ -104,3 +104,10 @@ checkpoint/restart. Use a separate synthetic protocol fixture identity with
 no live server URLs or real donor work. Do not weaken production verification.
 A mock server test does not prove actual FAH acceptance. Signed, upstream-approved
 test core and scientific validation remain gates.
+
+
+## Alpha 0.3
+Native emulator stages use the conservative numeric-only variant by default;
+CPU flags and timing are deliberately deferred. Host full CPU probe and QEMU
+matrix remain unchanged in intent. Run `make test-conservative` to test the
+native recovery numerical/report path on Linux. Guest execution is still unverified.

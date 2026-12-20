@@ -9,6 +9,8 @@ typedef struct {
     double max_energy_error, seconds;
     int passed;
 } FoldProbe;
+typedef void (*FoldStage)(const char *stage, int rc);
+void fold_probe_observed(FoldProbe *p, FoldStage stage);
 void fold_probe(FoldProbe *p);
 int fold_report(const FoldProbe *p, char *buf, size_t size);
 #endif

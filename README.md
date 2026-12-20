@@ -1,4 +1,4 @@
-# FoldPS4 — Alpha 0.2 launch-recovery candidate (offline compatibility diagnostic)
+# FoldPS4 — Alpha 0.3 runtime-recovery candidate (offline compatibility diagnostic)
 
 Unofficial independent research project. Not affiliated with or endorsed by Folding@home.
 **This PKG does not fold proteins or send data.** It is the first executable
@@ -20,9 +20,11 @@ separate emulator-only test. shadPS4 guest execution is not yet verified.
 ## Hardware status
 
 Alpha 0.1 failed to load on the owner's GoldHEN 14.02 PS4, which reported
-corrupted data. Exact error code and failure stage have not yet been confirmed.
-Alpha 0.2 is a new unverified launch-recovery candidate. See
-[hardware launch investigation](docs/LAUNCH_RECOVERY.md) for the changes and test.
+corrupted data. The owner confirmed Alpha 0.1 installed successfully but failed at launch.
+Alpha 0.2 installed, launched and rendered the Yes/No consent dialog; pressing
+Yes caused CE-34878-0. Alpha 0.3 is the unverified runtime-recovery candidate.
+See [runtime investigation](docs/RUNTIME_RECOVERY.md) and
+[hardware launch investigation](docs/LAUNCH_RECOVERY.md).
 
 ## Try the native build
 
@@ -33,17 +35,18 @@ Alpha 0.2 is a new unverified launch-recovery candidate. See
    Package Installer.
 3. Start FoldPS4 Diagnostic and choose Yes to run the short offline test.
 4. Photograph the resulting dialog, or use FTP to copy
-   `/data/FoldPS4/compatibility.txt` and send back its contents.
+   `/data/FoldPS4/compatibility.txt` and send back its contents. If it crashes, retrieve
+   `/data/FoldPS4/alpha-0.3-launch.txt` if available.
 5. Close the app normally. It does not start a background service.
 
-The test reports hardware instruction flags (including whether the OS preserves
-AVX state), and performs a bounded 2,000,000-step double-precision
+The normal Linux host test reports CPU feature flags; Alpha 0.3 native
+recovery deliberately defers CPUID, XGETBV and timing. It performs a bounded 2,000,000-step double-precision
 velocity-Verlet integration of a simple harmonic oscillator. It measures relative
 energy drift. This is a **numerical smoke test**, not protein folding, not a
 Folding@home workload, and not grounds for scientific validation.
 
 No networking, donor information, changes to system settings, firmware patching,
-or continuous compute load. The only persistent writes are the report above and the Alpha 0.2 startup log.
+or continuous compute load. The only persistent writes are the report above and the Alpha 0.3 startup log.
 
 ## Actual folding experiment under PS4 Linux
 

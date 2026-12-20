@@ -1,0 +1,4 @@
+MATCH: eboot.bin
+MATCH: sce_sys/about/right.sprx
+MATCH: sce_module/libc.prx
+MATCH: sce_module/libSceFios2.prx

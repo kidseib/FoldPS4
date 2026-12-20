@@ -11,8 +11,9 @@ GoldHEN PKG, gamepad UI, CPU folding first, optional validated GPU folding, user
 consent and safe pause/finish/checkpoint behavior. No PC needed after install.
 
 ## Non-negotiable research integrity
-- Alpha 0.1 failed physical load; Alpha 0.2 is the OFFLINE launch-recovery
-  diagnostic. Read docs/LAUNCH_RECOVERY.md before implementing features.
+- Alpha 0.1 failed launch; Alpha 0.2 launched but crashed on consent Yes
+  (CE-34878-0). Alpha 0.3 is the OFFLINE runtime-recovery diagnostic.
+  Read docs/RUNTIME_RECOVERY.md before implementing features.
   No actual folding.
 - Never disable or bypass the upstream core SHA256, certificate, signature or
   work-unit validation. Never spoof a platform or submit test results to live

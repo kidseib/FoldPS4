@@ -23,3 +23,13 @@
 - Extracted eboot, right.sprx and both SDK sample modules byte-match inputs.
 - Physical launch and shadPS4 guest execution of this candidate are not verified.
 - See alpha-0.2-* logs and docs/LAUNCH_RECOVERY.md for exact hash and instructions.
+
+
+## Alpha 0.3 runtime-recovery candidate
+- Owner verified Alpha 0.2 install, launch, consent prompt; CE-34878-0 after Yes.
+- Host full probe, conservative variant, 10 validator tests and three QEMU CPU
+  profiles passed; conservative report parsed by the shad report validator.
+- Native and both emulator stages build. Native probe object contains neither
+  CPUID nor XGETBV and has no clock import. Native report uses integer formatting.
+- 28 package checks passed; four extracted files byte-match inputs.
+- Alpha 0.3 real console test pending; no emulator guest execution proven.

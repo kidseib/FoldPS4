@@ -11,7 +11,7 @@
 /* Best-effort breadcrumb: distinct from numerical report and earlier builds. */
 static void startup_log(const char *stage, int rc) {
     if(mkdir("/data/FoldPS4",0755)<0 && errno!=EEXIST) return;
-    FILE *f=fopen("/data/FoldPS4/alpha-0.2-launch.txt","a");
+    FILE *f=fopen("/data/FoldPS4/alpha-0.3-launch.txt","a");
     if(!f) return;
     fprintf(f,"%s: %d\n",stage,rc);
     fclose(f);
@@ -20,7 +20,10 @@ static void startup_log(const char *stage, int rc) {
 static int dialog(const char *message,int yesno) {
     OrbisMsgDialogParam p;
     OrbisMsgDialogUserMessageParam u;
-    OrbisMsgDialogResult r;
+    /* Extra aligned storage protects the stack against result ABI padding
+       differences. Fields still use the SDK-declared layout. */
+    struct { OrbisMsgDialogResult value; unsigned char padding[128]; } r
+        __attribute__((aligned(16)));
     memset(&p,0,sizeof(p)); memset(&u,0,sizeof(u)); memset(&r,0,sizeof(r));
     p.size=sizeof(p);
     p.baseParam.size=sizeof(p.baseParam);
@@ -29,18 +32,26 @@ static int dialog(const char *message,int yesno) {
     u.msg=message;
     u.buttonType=yesno?ORBIS_MSG_DIALOG_BUTTON_TYPE_YESNO_FOCUS_NO:ORBIS_MSG_DIALOG_BUTTON_TYPE_OK;
     p.userMsgParam=&u;
-    if(sceMsgDialogInitialize()<0) return -1;
-    if(sceMsgDialogOpen(&p)<0) { sceMsgDialogTerminate(); return -1; }
+    int rc=sceMsgDialogInitialize();
+    startup_log("dialog initialize",rc);
+    if(rc<0) return -1;
+    rc=sceMsgDialogOpen(&p);
+    startup_log("dialog open",rc);
+    if(rc<0) { sceMsgDialogTerminate(); return -1; }
     for(;;) {
         int status=sceMsgDialogUpdateStatus();
-        if(status==ORBIS_COMMON_DIALOG_STATUS_FINISHED) break;
+        if(status==ORBIS_COMMON_DIALOG_STATUS_FINISHED) { startup_log("dialog finished",status); break; }
         if(status<0) { sceMsgDialogClose(); sceMsgDialogTerminate(); return -1; }
         sceKernelUsleep(16667);
     }
-    sceMsgDialogClose();
-    int rc=sceMsgDialogGetResult(&r);
-    sceMsgDialogTerminate();
-    return rc<0?-1:(r.buttonId==ORBIS_MSG_DIALOG_BUTTON_ID_YES);
+    startup_log("get result begin",0);
+    rc=sceMsgDialogGetResult(&r.value);
+    startup_log("get result returned",rc);
+    if(rc>=0) startup_log("button ID",r.value.buttonId);
+    int term=sceMsgDialogTerminate();
+    startup_log("dialog terminate",term);
+    if(rc<0 || term<0) return -1;
+    return r.value.buttonId==ORBIS_MSG_DIALOG_BUTTON_ID_YES;
 }
 static int save(const char *report) {
     if(mkdir("/data/FoldPS4",0755)<0 && errno!=EEXIST) return 0;
@@ -60,15 +71,20 @@ int main(void) {
     rc=sceCommonDialogInitialize();
     startup_log("common dialog",rc);
     if(rc<0) return 1;
-    rc=dialog("FoldPS4 - Alpha 0.2\n\nRun a short offline CPU and numerical compatibility test?\nNo medical work or network requests are performed.",1);
+    rc=dialog("FoldPS4 - Alpha 0.3\n\nRun a short offline CPU and numerical compatibility test?\nNo medical work or network requests are performed.",1);
     startup_log("consent dialog",rc);
     if(rc!=1) return 0;
     FoldProbe p; char report[1024],screen[1400];
-    fold_probe(&p);
-    if(fold_report(&p,report,sizeof(report))<0) return 2;
+    fold_probe_observed(&p,startup_log);
+    startup_log("report format begin",0);
+    int n=fold_report(&p,report,sizeof(report));
+    startup_log("report format done",n);
+    if(n<0 || (size_t)n>=sizeof(report)) return 2;
     int saved=save(report);
     startup_log("report saved",saved);
     snprintf(screen,sizeof(screen),"%s\n%s",report,saved?"Saved: /data/FoldPS4/compatibility.txt":"Report could not be saved. Photograph this screen.");
+    startup_log("result dialog begin",0);
     dialog(screen,0);
+    startup_log("exiting",0);
     return p.passed?0:1;
 }

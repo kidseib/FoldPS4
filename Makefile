@@ -13,14 +13,22 @@ SAMPLE_MODULES := sce_module/libc.prx sce_module/libSceFios2.prx
 CPU_FLAGS := -march=x86-64 -mtune=btver2
 PYTHON ?= python3
 QEMU ?= qemu-x86_64
-CFLAGS_PS4 := $(CPU_FLAGS) --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -O2 -ffp-contract=off -fno-fast-math -isysroot $(SDK) -isystem $(SDK)/include
-.PHONY: host test test-qemu test-tools ps4 shad-stage shad-smoke-stage clean
+CFLAGS_PS4 := -DFOLD_CONSERVATIVE $(CPU_FLAGS) --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -O2 -ffp-contract=off -fno-fast-math -isysroot $(SDK) -isystem $(SDK)/include
+.PHONY: host test test-conservative test-qemu test-tools ps4 shad-stage shad-smoke-stage clean
 host: build/probe
 build/probe: src/host.c src/probe.c src/probe.h Makefile
 	mkdir -p build
 	$(CC_HOST) $(CPU_FLAGS) -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host.c src/probe.c -o $@
 test: host
 	./build/probe
+test-conservative:
+	mkdir -p build
+	$(CC_HOST) $(CPU_FLAGS) -DFOLD_CONSERVATIVE -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host.c src/probe.c -o build/probe-conservative
+	./build/probe-conservative > build/probe-conservative.txt
+	cat build/probe-conservative.txt
+	grep -q 'CPU flags / AVX OS support: deferred' build/probe-conservative.txt
+	grep -q 'Velocity-Verlet local test: PASS' build/probe-conservative.txt
+	$(PYTHON) -c "import runpy; runpy.run_path('tools/test-shadps4.py')['validate_report'](open('build/probe-conservative.txt').read())"
 test-tools:
 	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'
 build/probe-qemu: src/host.c src/probe.c src/probe.h Makefile

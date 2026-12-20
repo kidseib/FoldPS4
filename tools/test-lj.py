@@ -24,6 +24,8 @@ FIELDS = (
     "Initial energy",
     "Final energy",
     "Max relative energy drift",
+    "Checkpoint restart max position error",
+    "Checkpoint restart energy error",
 )
 
 
@@ -87,6 +89,10 @@ def validate_physics_report(text):
     drift = values["Max relative energy drift"]
     if not 0.0 <= drift < 1e-4:
         raise ValueError("energy drift outside threshold")
+    if not values["Checkpoint restart max position error"] < 1e-12:
+        raise ValueError("checkpoint/restart position mismatch")
+    if not values["Checkpoint restart energy error"] < 1e-12:
+        raise ValueError("checkpoint/restart energy mismatch")
     reference = reference_initial_energy()
     if abs(values["Initial energy"] - reference) > 1e-9:
         raise ValueError(f"initial energy {values['Initial energy']} != reference {reference}")

@@ -17,6 +17,8 @@ typedef struct {
     double initial_energy;
     double final_energy;
     double max_rel_drift;
+    double restart_position_error;
+    double restart_energy_error;
     double seconds;
     int passed;
 } FoldLjResult;

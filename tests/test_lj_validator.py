@@ -18,6 +18,8 @@ Atoms: 13 | Steps: 20000 | dt: 0.00005
 Initial energy: {REFERENCE:.12g}
 Final energy: {REFERENCE:.12g}
 Max relative energy drift: 1e-7
+Checkpoint restart max position error: 0
+Checkpoint restart energy error: 0
 Elapsed: 0.100 s
 Result: PASS
 No network, work units, or scientific submissions.
@@ -68,6 +70,23 @@ class TestLjValidator(unittest.TestCase):
             module.validate_physics_report(GOOD.replace(
                 "Finite-difference force max rel error: 1e-8",
                 "Finite-difference force max rel error: 1e-2"))
+
+    def test_bad_restart_position(self):
+        with self.assertRaises(ValueError):
+            module.validate_physics_report(GOOD.replace(
+                "Checkpoint restart max position error: 0",
+                "Checkpoint restart max position error: 1e-6"))
+
+    def test_bad_restart_energy(self):
+        with self.assertRaises(ValueError):
+            module.validate_physics_report(GOOD.replace(
+                "Checkpoint restart energy error: 0",
+                "Checkpoint restart energy error: 1e-6"))
+
+    def test_missing_restart_field(self):
+        with self.assertRaises(ValueError):
+            module.validate_physics_report(GOOD.replace(
+                "Checkpoint restart energy error: 0\n", ""))
 
 
 if __name__ == "__main__":

@@ -80,13 +80,6 @@ static void state_init(LjState *s, double edge) {
     memset(s->vel, 0, sizeof(s->vel));
 }
 
-static double state_total_energy(const LjState *s) {
-    double potential = fold_lj_energy(s->pos, LJ_ATOMS);
-    double kinetic = 0.0;
-    for (int d = 0; d < 3 * LJ_ATOMS; d++) kinetic += 0.5 * s->vel[d] * s->vel[d];
-    return potential + kinetic;
-}
-
 /* Bounded velocity-Verlet integration.  Tracks the largest total-energy
    deviation from initial_energy and returns the final total energy. */
 static int nve_run(LjState *s, unsigned steps, double initial_energy,
@@ -128,7 +121,13 @@ static int nve_run(LjState *s, unsigned steps, double initial_energy,
     return finite && executed == steps;
 }
 
-/* Text checkpoint using 17 significant digits round-trips IEEE-754 doubles. */
+/* Text checkpoint using 17 significant digits round-trips IEEE-754 doubles.
+   GCC -Wall may warn about possible snprintf truncation even though the return
+   value is checked after every write; the buffer is sized for the worst case. */
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-truncation"
+#endif
 static int state_save(const LjState *s, char *buf, size_t size) {
     size_t used = 0;
     for (int d = 0; d < 3 * LJ_ATOMS; d++) {
@@ -143,6 +142,9 @@ static int state_save(const LjState *s, char *buf, size_t size) {
     }
     return 1;
 }
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
 static int state_load(LjState *s, const char *buf) {
     const char *p = buf;

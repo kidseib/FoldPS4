@@ -156,22 +156,20 @@ def main():
         warmup_log = run_dir / "warmup.log"
         log = run_dir / "emulator.log"
         print(f"Running isolated shadPS4 ({args.kind}); log: {log}", flush=True)
+        # A first portable launch can stall before mounting /app0, but it can
+        # also complete directly; keep the log of whichever attempt wrote the
+        # report.
+        returncode, timed_out = launch_attempt(profile, exe, stage, report,
+                                               warmup_log, args.warmup_timeout,
+                                               report_validator)
+        used_log = warmup_log
         if not report.is_file():
-            # A first portable launch can stall before mounting /app0.
-            returncode, timed_out = launch_attempt(profile, exe, stage, report,
-                                                   warmup_log, args.warmup_timeout,
-                                                   report_validator)
-            if not report.is_file():
-                print(f"Warm-up launch did not finish (exit={returncode}, "
-                      f"timeout={timed_out}); retrying in the same profile", flush=True)
-        if not report.is_file():
+            print(f"Warm-up launch did not finish (exit={returncode}, "
+                  f"timeout={timed_out}); retrying in the same profile", flush=True)
+            used_log = log
             returncode, timed_out = launch_attempt(profile, exe, stage, report,
                                                    log, args.timeout, report_validator)
-        else:
-            timed_out = False
-            log_text = log.read_text(encoding="utf-8", errors="replace")
-            returncode = 0 if "Exiting with status code 0" in log_text else -1
-        log_text = log.read_text(encoding="utf-8", errors="replace")
+        log_text = used_log.read_text(encoding="utf-8", errors="replace") if used_log.is_file() else ""
         if not report.is_file():
             raise ValueError(f"no fresh guest report; emulator exit={returncode}, "
                              f"timeout={timed_out}")

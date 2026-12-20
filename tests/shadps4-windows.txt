@@ -50,6 +50,7 @@ This is emulator evidence, not physical console verification.
    Runner result PASS.
 
 3. Dialog stage: build/shad/FOLD00001 (Alpha 0.3 runtime-recovery source)
+   Raw copy of this run: tests/alpha-0.3-shadps4-launch.txt
    The owner clicked Yes in the consent dialog and OK in the result dialog.
    /data/FoldPS4/alpha-0.3-launch.txt:
      main entered: 0

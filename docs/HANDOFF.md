@@ -11,6 +11,21 @@ all steps (Debian 13, 26 unit tests, LJ host check with checkpoint/restart,
 tests/ci-1f3f7a0.txt. Upstream request draft: docs/UPSTREAM_REQUEST.md
 (not sent by the agent).
 
+### Quick start for the next agent
+- Repo: F:\AI\FoldPS4, branch main. Read this file, AGENTS.md, README.md,
+  docs/ROADMAP.md, docs/EMULATION.md, docs/RUNTIME_RECOVERY.md, tests/QA.md.
+- Windows build: set OO_PS4_TOOLCHAIN=F:\AI\openorbis\OpenOrbis\PS4Toolchain
+  and LLVM_BIN=F:\AI\llvm19\bin, then `python tools/build-ps4-windows.py --pkg`.
+- shadPS4 runs: `python tools/test-shadps4-windows.py --emulator
+  F:\AI\shadPS4\shadPS4.exe` (smoke) and add `--kind physics` for the LJ
+  kernel check. Both use fresh isolated profiles.
+- Unit tests (any OS): `python -m unittest discover -s tests -p 'test_*.py'`
+  (26 tests). QEMU matrix runs in GitHub Actions (no local QEMU on this PC).
+- Evidence: tests/alpha-0.3-shadps4-launch.txt (raw emulator dialog log and
+  compatibility.txt), tests/shadps4-windows.txt (smoke/physics/dialog and
+  findings), tests/windows-build.txt, tests/ci-1f3f7a0.txt.
+- Upstream request ready to send: docs/UPSTREAM_REQUEST.md (not sent).
+
 ### Setup completed (outside Git)
 - shadPS4 v0.21.0 official win64 SDL release at F:\AI\shadPS4\shadPS4.exe.
 - LLVM 19.1.7 win64 and OpenOrbis v0.5.4 archive `toolchain-llvm-18.tar.gz`
@@ -74,6 +89,8 @@ tests/ci-1f3f7a0.txt. Upstream request draft: docs/UPSTREAM_REQUEST.md
    isolate the last startup_log marker (docs/RUNTIME_RECOVERY.md). On success,
    restore CPUID/AVX-OS check, timing (clock id 4) and float formatting one at
    a time with console evidence.
+   Raw shadPS4 Alpha 0.3 dialog evidence (emulator only):
+   tests/alpha-0.3-shadps4-launch.txt.
 2. Have the owner send docs/UPSTREAM_REQUEST.md; keep all network/protocol work
    offline until upstream guidance and signed cores exist.
 3. Extend offline numerical validation (e.g. LJ kernel checkpoint/restart or

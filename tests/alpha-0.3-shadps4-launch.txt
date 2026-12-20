@@ -1,0 +1,62 @@
+Alpha 0.3 runtime-recovery stage run in shadPS4 v0.21.0 (EMULATOR ONLY, NOT PS4)
+================================================================================
+Run date: 2026-12-19
+Stage: build/shad/FOLD00001 built by tools/build-ps4-windows.py from main
+  (Alpha 0.3 sources with -DFOLD_CONSERVATIVE; Alpha 0.3 SFO VERSION 01.00).
+Emulator: shadps4-win64-sdl-0.21.0.zip, official release, Windows 11 host
+  (Ryzen 5 7600, RTX 3080, Vulkan 1.4.357, NVIDIA driver 621.47.0.0).
+Input: owner clicked Yes in the consent dialog, then OK in the result dialog.
+Emulated /data maps to the shadPS4 data folder (portable user profile).
+This is emulator evidence. It does not prove behavior on GoldHEN 14.02 or
+real hardware, and it does not clear Alpha 0.3 on the PS4.
+
+Emulated /data/FoldPS4/alpha-0.3-launch.txt:
+----8<----
+main entered: 0
+message dialog module: 0
+common dialog: 0
+dialog initialize: 0
+dialog open: 0
+dialog finished: 3
+get result begin: 0
+get result returned: 0
+button ID: 1
+dialog terminate: 0
+consent dialog: 1
+probe begin: 0
+CPU feature instructions skipped: 0
+numeric loop begin: 0
+numeric loop completed: 1
+numeric evaluation: 1
+report format begin: 0
+report format done: 250
+report saved: 1
+result dialog begin: 0
+dialog initialize: 0
+dialog open: 0
+dialog finished: 3
+get result begin: 0
+get result returned: 0
+button ID: 1
+dialog terminate: 0
+exiting: 0
+----8<----
+
+Emulated /data/FoldPS4/compatibility.txt:
+----8<----
+FoldPS4 alpha 0.3 - OFFLINE diagnostic
+CPU flags / AVX OS support: deferred (not measured)
+Velocity-Verlet local test: PASS
+Steps: 2000000 | Time: not measured
+Max relative energy error: 0.000001000
+No network, work units, or scientific submissions.
+----8<----
+
+Guest log line: Exiting with status code 0
+shadPS4 process exit code: 0x80000003 (2147483651, STATUS_BREAKPOINT from
+  shadPS4's own "exit: Unreachable code!" path after the guest exits 0).
+shadPS4 warnings: no dumped system fonts ("expect missing text or instability");
+  visual dialog font quality was not checked programmatically.
+Console status unchanged: Alpha 0.2 on GoldHEN 14.02 installed, launched and
+  showed the consent dialog, then crashed CE-34878-0 after Yes. Alpha 0.3
+  physical retest is still pending.

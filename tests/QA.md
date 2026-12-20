@@ -64,6 +64,8 @@
   run 50581176957 for a263128 also PASS; e490a28 failed GCC -Werror LJ host
   build and was fixed in ab0efce. Local QEMU not available on the Windows
   host (no WSL/Docker/qemu-x86_64).
+- Raw Alpha 0.3 shadPS4 dialog log and compatibility report:
+  tests/alpha-0.3-shadps4-launch.txt (emulator only, not physical PS4).
 - Details: tests/shadps4-windows.txt, tests/windows-build.txt,
   tests/ci-a263128.txt, tests/ci-1f3f7a0.txt. Physical PS4 Alpha 0.3 retest
   remains pending.

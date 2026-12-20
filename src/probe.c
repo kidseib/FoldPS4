@@ -51,7 +51,7 @@ void fold_probe(FoldProbe *p) {
 }
 int fold_report(const FoldProbe *p,char *buf,size_t size) {
     return snprintf(buf,size,
-        "FoldPS4 alpha 0.1 - OFFLINE diagnostic\n"
+        "FoldPS4 alpha 0.2 - OFFLINE diagnostic\n"
         "CPU: %s family %u model %u stepping %u\n"
         "SSE2: %s | SSE4.1: %s\n"
         "AVX CPU: %s | AVX OS: %s | AVX2: %s\n"

@@ -1,4 +1,4 @@
-# Agent handoff — 2026-12-19 / Alpha 0.1
+# Agent handoff — 2026-12-19 / Alpha 0.2 launch-recovery candidate
 
 ## Testing infrastructure update — 2026-12-19
 
@@ -14,10 +14,18 @@ real transport code exists.
 ## Local PC continuation
 
 Read [LOCAL_AGENT.md](LOCAL_AGENT.md) for the Windows/WSL/shadPS4-specific
-workflow and priorities. The owner intends to test the existing release
-on GoldHEN 14.02 soon; no physical report has been received yet.
+workflow and priorities. The owner reported Alpha 0.1 failed to load with a corrupted-data message.
+See LAUNCH_RECOVERY.md for the next test and evidence.
 
-## What exists today
+## Latest hardware status
+- Alpha 0.1: physical load FAIL, owner reported corrupted data. Exact code and
+  install/launch boundary not confirmed.
+- Alpha 0.2: corrected packaging baseline, sample module inclusion, startup
+  log. Host and QEMU matrix pass, all 28 PKG checks pass. Physical retest pending.
+- No real folding or network is implemented; prioritize launch before backend.
+- Original release remains intact; Alpha 0.2 is a separately delivered candidate.
+
+## What exists today (original Alpha 0.1)
 A real native PS4 executable and a 6,619,136-byte installable diagnostic FPKG
 were built. It runs a short local numerical smoke test and CPU feature probe.
 It has NO scientific client, network access, work-unit requests, uploads, points,
@@ -69,9 +77,9 @@ native OS without compatibility validation.
   checks passed; extracted eboot.bin and right.sprx matched input.
 - Official Linux client 8.1.18 --version and --info PASS on development
   host only; no work units acquired. Use latest official version when testing.
-- Physical console install, launch, dialog, filesystem, native test,
-  real Linux boot, core execution, accepted work and thermal performance:
-  NOT TESTED. Ask owner to install alpha and share report/photo first.
+- Alpha 0.1 physical load FAIL (owner report; exact stage/code pending).
+  Alpha 0.2 install, launch, dialog, report, real Linux boot, core execution,
+  accepted work and thermal performance remain NOT VERIFIED.
 - User wants native PKG, not just a remote Web Control client or Linux-only
   workaround. Linux is only a feasibility baseline.
 
@@ -104,7 +112,8 @@ experimental work is sent to their servers. If approved core availability is
 blocked, document it honestly and advance offline platform compatibility.
 
 ## Next agent tasks, in order
-1. Read owner hardware report, record actual result in docs/HANDOFF.md.
+1. Retest Alpha 0.2; read owner hardware report and exact error code.
+   Record actual result in docs/HANDOFF.md.
    If report unavailable, reproduce host build and improve robust error
    handling, native logs, bounded dialog timeout, and build automation.
 2. Test official portable client under already-working x86-64 PS4 Linux:

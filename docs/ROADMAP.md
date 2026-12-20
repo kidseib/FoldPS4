@@ -2,7 +2,8 @@
 
 | Milestone | Deliverables | Acceptance criteria |
 |---|---|---|
-| Alpha 0.1 — diagnostic | Native offline CPU and numeric probe | Host PASS, PKG built and validated; physical console still pending |
+| Alpha 0.2 — launch recovery | Correct sample packaging and add startup breadcrumbs | Built, static checks PASS; console retest pending |
+| Alpha 0.1 — diagnostic | Native offline CPU and numeric probe | Host PASS, PKG built and validated; physical load FAIL (corrupted data) |
 | Emulator infrastructure | QEMU feature checks, separate shadPS4 staging, automated runner | QEMU PASS (3 profiles), validator PASS (10 tests), initial GitHub Actions PASS, native stages compile; shadPS4 runtime blocked by cloud presentation; desktop test needed |
 | Alpha 0.2 — hardware validation | Native report, reliable dialog and error handling, platform capability matrix | Owner confirms install, launch, test, report, close on real PS4; record model/firmware |
 | Alpha 0.3 — Linux baseline | Official CPU-only client on supported PS4 Linux | Genuine official work unit completion/upload confirmed by official client; temperature and deadline viability measured |

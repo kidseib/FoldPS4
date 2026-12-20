@@ -6,7 +6,9 @@ BIN := $(SDK)/bin/linux
 TITLE := FoldPS4 Diagnostic
 TITLE_ID := FOLD00001
 CONTENT_ID := IV0000-FOLD00001_00-FOLDPS4ALPHA0001
-VERSION := 00.01
+VERSION := 01.00
+# Full base app metadata; project release number is independent of SFO version.
+SAMPLE_MODULES := sce_module/libc.prx sce_module/libSceFios2.prx
 # Baseline x86-64 ISA lets the probe check OS AVX support before future optional dispatch.
 CPU_FLAGS := -march=x86-64 -mtune=btver2
 PYTHON ?= python3
@@ -69,9 +71,12 @@ sce_sys/param.sfo: Makefile
 	$(BIN)/PkgTool.Core sfo_setentry $@ TITLE --type Utf8 --maxsize 128 --value '$(TITLE)'
 	$(BIN)/PkgTool.Core sfo_setentry $@ TITLE_ID --type Utf8 --maxsize 12 --value '$(TITLE_ID)'
 	$(BIN)/PkgTool.Core sfo_setentry $@ VERSION --type Utf8 --maxsize 8 --value '$(VERSION)'
-pkg.gp4: eboot.bin sce_sys/about/right.sprx sce_sys/param.sfo sce_sys/icon0.png
+sce_module/%.prx: Makefile
+	mkdir -p sce_module
+	cp $(SDK)/samples/dialogs/sce_module/$*.prx $@
+pkg.gp4: eboot.bin sce_sys/about/right.sprx sce_sys/param.sfo sce_sys/icon0.png $(SAMPLE_MODULES)
 	$(BIN)/create-gp4 -out $@ --content-id=$(CONTENT_ID) --files "$^"
 $(CONTENT_ID).pkg: pkg.gp4
 	$(BIN)/PkgTool.Core pkg_build $< .
 clean:
-	rm -rf build eboot.bin pkg.gp4 sce_sys/param.sfo sce_sys/about/right.sprx $(CONTENT_ID).pkg
+	rm -rf build eboot.bin pkg.gp4 sce_sys/param.sfo sce_sys/about/right.sprx $(SAMPLE_MODULES) $(CONTENT_ID).pkg

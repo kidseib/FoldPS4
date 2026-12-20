@@ -8,6 +8,14 @@
 #include <orbis/CommonDialog.h>
 #include <orbis/MsgDialog.h>
 #include <orbis/Sysmodule.h>
+/* Best-effort breadcrumb: distinct from numerical report and earlier builds. */
+static void startup_log(const char *stage, int rc) {
+    if(mkdir("/data/FoldPS4",0755)<0 && errno!=EEXIST) return;
+    FILE *f=fopen("/data/FoldPS4/alpha-0.2-launch.txt","a");
+    if(!f) return;
+    fprintf(f,"%s: %d\n",stage,rc);
+    fclose(f);
+}
 /* Common dialog ABI initialization follows OpenOrbis dialog sample. */
 static int dialog(const char *message,int yesno) {
     OrbisMsgDialogParam p;
@@ -29,6 +37,7 @@ static int dialog(const char *message,int yesno) {
         if(status<0) { sceMsgDialogClose(); sceMsgDialogTerminate(); return -1; }
         sceKernelUsleep(16667);
     }
+    sceMsgDialogClose();
     int rc=sceMsgDialogGetResult(&r);
     sceMsgDialogTerminate();
     return rc<0?-1:(r.buttonId==ORBIS_MSG_DIALOG_BUTTON_ID_YES);
@@ -44,13 +53,21 @@ static int save(const char *report) {
     return 0;
 }
 int main(void) {
-    if(sceSysmoduleLoadModule(ORBIS_SYSMODULE_MESSAGE_DIALOG)<0 ||
-       sceCommonDialogInitialize()<0) return 1;
-    if(dialog("FoldPS4 - Alpha 0.1\n\nRun a short offline CPU and numerical compatibility test?\nNo medical work or network requests are performed.",1)!=1) return 0;
+    startup_log("main entered",0);
+    int rc=sceSysmoduleLoadModule(ORBIS_SYSMODULE_MESSAGE_DIALOG);
+    startup_log("message dialog module",rc);
+    if(rc<0) return 1;
+    rc=sceCommonDialogInitialize();
+    startup_log("common dialog",rc);
+    if(rc<0) return 1;
+    rc=dialog("FoldPS4 - Alpha 0.2\n\nRun a short offline CPU and numerical compatibility test?\nNo medical work or network requests are performed.",1);
+    startup_log("consent dialog",rc);
+    if(rc!=1) return 0;
     FoldProbe p; char report[1024],screen[1400];
     fold_probe(&p);
     if(fold_report(&p,report,sizeof(report))<0) return 2;
     int saved=save(report);
+    startup_log("report saved",saved);
     snprintf(screen,sizeof(screen),"%s\n%s",report,saved?"Saved: /data/FoldPS4/compatibility.txt":"Report could not be saved. Photograph this screen.");
     dialog(screen,0);
     return p.passed?0:1;

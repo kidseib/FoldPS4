@@ -1,4 +1,4 @@
-# FoldPS4 — Alpha 0.1 (offline compatibility diagnostic)
+# FoldPS4 — Alpha 0.2 launch-recovery candidate (offline compatibility diagnostic)
 
 Unofficial independent research project. Not affiliated with or endorsed by Folding@home.
 **This PKG does not fold proteins or send data.** It is the first executable
@@ -17,11 +17,19 @@ See [emulation and automated testing](docs/EMULATION.md). Run `make test-qemu`
 for offline CPU feature checks and `make shad-smoke-stage` to build a
 separate emulator-only test. shadPS4 guest execution is not yet verified.
 
+## Hardware status
+
+Alpha 0.1 failed to load on the owner's GoldHEN 14.02 PS4, which reported
+corrupted data. Exact error code and failure stage have not yet been confirmed.
+Alpha 0.2 is a new unverified launch-recovery candidate. See
+[hardware launch investigation](docs/LAUNCH_RECOVERY.md) for the changes and test.
+
 ## Try the native build
 
 1. Enable your existing GoldHEN on the PS4 (target test: firmware 14.02).
    Do not upgrade firmware just for this test.
-2. Copy the FoldPS4 Diagnostic PKG to an exFAT USB drive and install via
+2. Remove only the failed FoldPS4 app tile before reinstalling the full base app.
+   Copy the new FoldPS4 Diagnostic PKG to an exFAT USB drive and install via
    Package Installer.
 3. Start FoldPS4 Diagnostic and choose Yes to run the short offline test.
 4. Photograph the resulting dialog, or use FTP to copy
@@ -35,7 +43,7 @@ energy drift. This is a **numerical smoke test**, not protein folding, not a
 Folding@home workload, and not grounds for scientific validation.
 
 No networking, donor information, changes to system settings, firmware patching,
-or continuous compute load. The only persistent write is the report above.
+or continuous compute load. The only persistent writes are the report above and the Alpha 0.2 startup log.
 
 ## Actual folding experiment under PS4 Linux
 

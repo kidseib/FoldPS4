@@ -83,7 +83,9 @@ to work.
 
 ## Priority B: owner's console feedback
 
-Owner plans to install the existing Alpha 0.1 package on a jailbroken PS4.
+Owner reported Alpha 0.1 failed to load with corrupted data on GoldHEN 14.02.
+Prioritize the Alpha 0.2 launch-recovery retest and investigation in
+[LAUNCH_RECOVERY.md](LAUNCH_RECOVERY.md) before feature work.
 If the owner supplies a screenshot or `/data/FoldPS4/compatibility.txt`,
 record the exact results in docs/HANDOFF.md and tests/QA.md. Ask for model,
 firmware, launch/dialog/return status as needed. If unavailable, continue
@@ -118,7 +120,8 @@ production-ready folding until genuine approved research output is verified.
 
 Continue https://github.com/kidseib/FoldPS4. Read AGENTS.md and all of
 docs/LOCAL_AGENT.md, HANDOFF.md, ROADMAP.md, EMULATION.md and tests/QA.md.
-Start by testing the preexisting native smoke/GUI stages with shadPS4 on this
+Start by investigating the Alpha 0.1 launch failure and testing the Alpha 0.2
+recovery candidate, then the native smoke/GUI stages with shadPS4 on this
 Windows PC. Verify real reports, not just a successful load. Then advance
 native backend feasibility with real offline platform probes and tests.
 Preserve research integrity, work in bounded milestones, and leave updated

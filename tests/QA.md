@@ -6,7 +6,8 @@
 - Native compilation, link, SELF conversion, SFO generation, GP4, and PKG build all completed.
 - PKG validation: all 28 checks reported OK; extracted executable and right.sprx byte-match build inputs.
 - Official Linux portable client v8.1.18 --version and --info completed on x86-64 build host; no folding started.
-- No physical PS4 available: package install, dialog rendering, native numerical test, report write, Linux boot, assignment, work-unit completion and GPU support remain untested.
+- Owner later reported Alpha 0.1 physical load failure (corrupted-data message).
+  Specific error, install stage and remaining console operations are unverified.
 
 ## Emulation infrastructure update
 - QEMU 10.0.13: all three feature profiles PASS; no AVX2 was reported; maximum energy drift 1.00000002e-06.
@@ -14,3 +15,11 @@
 - Native baseline x86-64/Jaguar-tuned production and emulator-only stages compile/link/convert. Rebuilt local PKG 28 integrity checks PASS (not a new release).
 - shadPS4 v0.21.0: recognized application metadata and initialized HLE; no guest report due to Vulkan presentation failure. Result NOT VERIFIED. Runner returned nonzero as intended.
 - First GitHub Actions run completed successfully for commit 368501c3ad1cb3f7f7847fefce93655f82191006: https://github.com/kidseib/FoldPS4/actions/runs/50578487240.
+
+
+## Alpha 0.2 launch-recovery candidate
+- 10 validator unit tests, host test, and all three QEMU CPU profiles passed.
+- Native compile/link/SELF/PKG completed. 28 checks passed.
+- Extracted eboot, right.sprx and both SDK sample modules byte-match inputs.
+- Physical launch and shadPS4 guest execution of this candidate are not verified.
+- See alpha-0.2-* logs and docs/LAUNCH_RECOVERY.md for exact hash and instructions.

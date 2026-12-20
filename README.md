@@ -1,4 +1,4 @@
-# FoldPS4 — Alpha 0.3 runtime-recovery candidate (offline compatibility diagnostic)
+# FoldPS4 — Alpha 0.4 controller-screen recovery candidate (offline compatibility diagnostic)
 
 Unofficial independent research project. Not affiliated with or endorsed by Folding@home.
 **This PKG does not fold proteins or send data.** It is the first executable
@@ -24,34 +24,26 @@ successfully; that is emulator evidence only, not physical PS4 success.
 
 ## Hardware status
 
-Alpha 0.1 failed to load on the owner's GoldHEN 14.02 PS4, which reported
-corrupted data. The owner confirmed Alpha 0.1 installed successfully but failed at launch.
-Alpha 0.2 installed, launched and rendered the Yes/No consent dialog; pressing
-Yes caused CE-34878-0. Alpha 0.3 is the unverified runtime-recovery candidate.
-See [runtime investigation](docs/RUNTIME_RECOVERY.md) and
-[hardware launch investigation](docs/LAUNCH_RECOVERY.md).
+Alpha 0.1 installed but failed to launch. Alpha 0.2 and Alpha 0.3 launched
+on GoldHEN 14.02 but crashed after the diagnostic was requested (CE-34878-0).
+Alpha 0.3 passed shadPS4 guest testing, but the owner found no log even after
+manually creating /data/FoldPS4. Alpha 0.4 removes system message dialogs and
+filesystem writes from the native diagnostic entirely, using VideoOut + Pad.
+See [recovery investigation](docs/ALPHA04.md) and [issue #1](https://github.com/kidseib/FoldPS4/issues/1).
 
 ## Try the native build
 
-1. Enable your existing GoldHEN on the PS4 (target test: firmware 14.02).
-   Do not upgrade firmware just for this test.
-2. Remove only the failed FoldPS4 app tile before reinstalling the full base app.
-   Copy the new FoldPS4 Diagnostic PKG to an exFAT USB drive and install via
-   Package Installer.
-3. Start FoldPS4 Diagnostic and choose Yes to run the short offline test.
-4. Photograph the resulting dialog, or use FTP to copy
-   `/data/FoldPS4/compatibility.txt` and send back its contents. If it crashes, retrieve
-   `/data/FoldPS4/alpha-0.3-launch.txt` if available.
-5. Close the app normally. It does not start a background service.
+1. Enable your existing GoldHEN; do not upgrade firmware.
+2. Remove only the previous FoldPS4 app and install the Alpha 0.4 PKG.
+3. On the READY screen press X to run a short integer test.
+4. At INTEGER PASS press X again for the bounded double-precision oscillator.
+5. Photograph DIAGNOSTIC PASS/FAIL; press Circle to exit. If a crash occurs,
+   report the last visible stage. No FTP files are required or written.
+   If the app shows CONTROLLER ERROR, close it normally with the PS button.
 
-The normal Linux host test reports CPU feature flags; Alpha 0.3 native
-recovery deliberately defers CPUID, XGETBV and timing. It performs a bounded 2,000,000-step double-precision
-velocity-Verlet integration of a simple harmonic oscillator. It measures relative
-energy drift. This is a **numerical smoke test**, not protein folding, not a
-Folding@home workload, and not grounds for scientific validation.
-
-No networking, donor information, changes to system settings, firmware patching,
-or continuous compute load. The only persistent writes are the report above and the Alpha 0.3 startup log.
+The host full CPU probe and emulator-only Lennard-Jones test remain separate.
+The native recovery test doesn't use CPUID, XGETBV, floating-point formatting
+or clock calls. The oscillator is not actual folding or scientific validation.
 
 ## Actual folding experiment under PS4 Linux
 

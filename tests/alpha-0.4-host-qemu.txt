@@ -1,0 +1,78 @@
+mkdir -p build
+cc -march=x86-64 -mtune=btver2 -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host.c src/probe.c -o build/probe
+./build/probe
+FoldPS4 alpha 0.4 - OFFLINE diagnostic
+CPU: GenuineIntel family 6 model 207 stepping 2
+SSE2: yes | SSE4.1: yes
+AVX CPU: yes | AVX OS: yes | AVX2: yes
+Velocity-Verlet local test: PASS
+Steps: 2000000 | Time: 0.041 s
+Max relative energy error: 1.00000002e-06
+No network, work units, or scientific submissions.
+mkdir -p build
+cc -march=x86-64 -mtune=btver2 -DFOLD_CONSERVATIVE -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host.c src/probe.c -o build/probe-conservative
+./build/probe-conservative > build/probe-conservative.txt
+cat build/probe-conservative.txt
+FoldPS4 alpha 0.4 - OFFLINE diagnostic
+CPU flags / AVX OS support: deferred (not measured)
+Velocity-Verlet local test: PASS
+Steps: 2000000 | Time: not measured
+Max relative energy error: 0.000001000
+No network, work units, or scientific submissions.
+grep -q 'CPU flags / AVX OS support: deferred' build/probe-conservative.txt
+grep -q 'Velocity-Verlet local test: PASS' build/probe-conservative.txt
+python3 -c "import runpy; runpy.run_path('tools/test-shadps4.py')['validate_report'](open('build/probe-conservative.txt').read())"
+mkdir -p build
+cc -std=c11 -Wall -Wextra -Werror tests/recovery_ui_test.c -o build/recovery-ui-test
+./build/recovery-ui-test
+mkdir -p build
+cc -march=x86-64 -mtune=btver2 -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host_lj.c src/lj.c -o build/lj-host -lm
+./build/lj-host > build/lj-host.txt
+python3 tools/test-lj.py --report build/lj-host.txt
+PASS physics kernel check: drift=2.42095215e-10, initial_energy=-44.2538930408
+Offline numerical kernel validation only; not Folding@home work.
+mkdir -p build
+cc -march=x86-64 -mtune=btver2 -static -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror src/host.c src/probe.c -o build/probe-qemu
+python3 -m unittest discover -s tests -p 'test_*.py'
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 0.002s
+
+OK
+python3 tools/test-qemu.py --qemu "<workspace>/upstream/emulation/qemu/usr/bin/qemu-x86_64" --binary build/probe-qemu
+qemu-x86_64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+
+--- jaguar-feature-mask (max,avx2=off,fma=off,bmi2=off) ---
+FoldPS4 alpha 0.4 - OFFLINE diagnostic
+CPU: AuthenticAMD family 6 model 6 stepping 3
+SSE2: yes | SSE4.1: yes
+AVX CPU: yes | AVX OS: yes | AVX2: no
+Velocity-Verlet local test: PASS
+Steps: 2000000 | Time: 0.192 s
+Max relative energy error: 1.00000002e-06
+No network, work units, or scientific submissions.
+PASS jaguar-feature-mask: drift=1.00000002e-06
+
+--- sse2-fallback (qemu64) ---
+FoldPS4 alpha 0.4 - OFFLINE diagnostic
+CPU: AuthenticAMD family 15 model 107 stepping 1
+SSE2: yes | SSE4.1: no
+AVX CPU: no | AVX OS: no | AVX2: no
+Velocity-Verlet local test: PASS
+Steps: 2000000 | Time: 0.178 s
+Max relative energy error: 1.00000002e-06
+No network, work units, or scientific submissions.
+PASS sse2-fallback: drift=1.00000002e-06
+
+--- sse41-no-avx (max,avx=off,avx2=off,fma=off,f16c=off,bmi2=off) ---
+FoldPS4 alpha 0.4 - OFFLINE diagnostic
+CPU: AuthenticAMD family 6 model 6 stepping 3
+SSE2: yes | SSE4.1: yes
+AVX CPU: no | AVX OS: no | AVX2: no
+Velocity-Verlet local test: PASS
+Steps: 2000000 | Time: 0.193 s
+Max relative energy error: 1.00000002e-06
+No network, work units, or scientific submissions.
+PASS sse41-no-avx: drift=1.00000002e-06
+
+PASS: all 3 CPU feature profiles. Not physical PS4 validation.

@@ -98,7 +98,7 @@ def main():
              sdk / "lib/crt1.o", "-o", build / output], env=env)
 
     link("fold.elf", ["probe", "ps4"],
-         ["-lc", "-lkernel", "-lSceMsgDialog", "-lSceCommonDialog", "-lSceSysmodule"])
+         ["-lc", "-lkernel", "-lSceVideoOut", "-lScePad", "-lSceUserService"])
     link("smoke.elf", ["probe", "shad_smoke"], ["-lc", "-lkernel"])
     if "lj" in sources and "shad_physics" in sources:
         link("physics.elf", ["lj", "shad_physics"], ["-lc", "-lkernel"])

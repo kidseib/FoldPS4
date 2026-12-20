@@ -128,3 +128,10 @@ native backend feasibility with real offline platform probes and tests.
 Preserve research integrity, work in bounded milestones, and leave updated
 handoff and QA documentation, exact commit and reproducible commands. Stop
 starting new work at 100 minutes and finish cleanly by 110 minutes.
+
+
+## Alpha 0.4 continuation
+Read docs/ALPHA04.md and issue #1. Alpha 0.3 again failed on the real console,
+with no entry in the manually created log folder. The next test is the
+controller-screen Alpha 0.4 candidate. Maintain offline-only scope until
+physical numerical and exit behavior is proven.

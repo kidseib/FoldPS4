@@ -228,3 +228,12 @@ blocked, document it honestly and advance offline platform compatibility.
    tests; prove dependencies and signed test-core execution using official
    upstream guidance. See ROADMAP gates. No live experimental submissions.
 5. Maintain clean portable builds and pass-off documents each iteration.
+
+
+## Latest priority: Alpha 0.4 hardware recovery
+Alpha 0.3 (latest agent rebuild) failed with CE-34878-0 on physical PS4 when
+running the test; the log folder was absent and remained empty when manually
+created. See docs/ALPHA04.md. Alpha 0.4 uses VideoOut and Pad instead of system
+dialogs and performs no filesystem writes. Native verification is pending;
+do not infer root cause or mark issue #1 fixed yet. Prior emulator passes are
+historical Alpha 0.3 evidence only.

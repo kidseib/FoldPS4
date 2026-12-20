@@ -69,3 +69,13 @@
 - Details: tests/shadps4-windows.txt, tests/windows-build.txt,
   tests/ci-a263128.txt, tests/ci-1f3f7a0.txt. Physical PS4 Alpha 0.3 retest
   remains pending.
+
+
+## Alpha 0.4
+- Owner reports Alpha 0.3 physical CE-34878-0 after consent; no FTP log, even
+  when /data/FoldPS4 was manually created. Cause unconfirmed.
+- 26 unit tests, full/conservative host probe, native UI helper test, offline
+  LJ host kernel and all 3 QEMU profiles passed.
+- VideoOut/Pad/UserService native ELF/SELF/PKG built, all 28 static checks
+  passed, four extracted files byte-match. No message-dialog imports.
+- New controller UI not guest/hardware tested. No report files expected.

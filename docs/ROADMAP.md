@@ -2,7 +2,8 @@
 
 | Milestone | Deliverables | Acceptance criteria |
 |---|---|---|
-| Alpha 0.3 — runtime recovery | Isolate consent transition and conservative numeric test | Built, host/PKG checks PASS, dialog flow completes in desktop shadPS4 (emulator only), hardware retest pending |
+| Alpha 0.4 — direct controller recovery | Replace system dialogs with original VideoOut/Pad UI, isolate integer and numeric stages | Host/build/package checks PASS; physical retest pending |
+| Alpha 0.3 — runtime recovery | Isolate consent transition and conservative numeric test | Built, host/PKG checks PASS, dialog flow completes in desktop shadPS4 (emulator only), physical crash CE-34878-0 on Yes; no log |
 | Alpha 0.2 — launch recovery | Correct sample packaging and add startup breadcrumbs | Install/launch/dialog PASS; crash CE-34878-0 on Yes |
 | Alpha 0.1 — diagnostic | Native offline CPU and numeric probe | Host PASS, PKG built and validated; physical load FAIL (corrupted data) |
 | Emulator infrastructure | QEMU feature checks, separate shadPS4 staging, automated runners (Linux + Windows) | QEMU PASS (3 profiles in CI), 23 validator tests PASS, Windows build + PKG 28/28, shadPS4 0.21.0 desktop RTX 3080 smoke/physics/dialog stages PASS (emulator only) |

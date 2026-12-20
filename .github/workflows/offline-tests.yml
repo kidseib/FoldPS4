@@ -17,7 +17,7 @@ jobs:
       - name: Host diagnostic
         run: make test
       - name: Conservative recovery variant
-        run: make test-conservative
+        run: make test-conservative test-ui
       - name: Validator unit tests
         run: make test-tools
       - name: Lennard-Jones host kernel check

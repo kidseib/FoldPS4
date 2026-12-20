@@ -169,3 +169,11 @@ Native emulator stages use the conservative numeric-only variant by default;
 CPU flags and timing are deliberately deferred. Host full CPU probe and QEMU
 matrix remain unchanged in intent. Run `make test-conservative` to test the
 native recovery numerical/report path on Linux. Guest execution is still unverified.
+
+
+## Alpha 0.4
+The installable GUI stage now uses an original direct VideoOut/Pad interface
+and no message-dialog or file logging calls. Run it manually with controller
+input; prior Alpha 0.3 dialog evidence does not validate this version. The
+headless smoke and physics stages retain their reports. The Windows build
+script uses the same new native imports.

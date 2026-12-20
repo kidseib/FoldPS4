@@ -28,6 +28,10 @@ pkg_validate (PkgTool.Core.dll pkg_validate):
   Checks include Limit PKG Size, content/game/header/param digests, PFS
   image digest, body digest, SC entries hashes, PKG header digest/signature
   and Debug RIF signature.
+pkg_extract with the 32-zero debug passcode: exit 0; extracted uroot/eboot.bin,
+  uroot/sce_sys/about/right.sprx, uroot/sce_module/libc.prx and
+  uroot/sce_module/libSceFios2.prx all byte-match the build inputs (4/4 cmp).
+  param.sfo and icon0.png are in the PKG header metadata, not uroot files.
 Note: This Windows-built PKG hash differs from the Debian-built Alpha 0.3
   candidate (42a1fc58edc8385a68eb7aec26c763ba51b0c9feec2239c0870b1223b6b00a7c);
   the candidate was not replaced. Tools differ in build host/paths; byte

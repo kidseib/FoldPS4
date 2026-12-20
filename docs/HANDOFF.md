@@ -3,9 +3,12 @@
 ## Local Windows session — shadPS4 desktop + offline LJ kernel (2026-12-19/20)
 
 Working copy: F:\AI\FoldPS4 on Windows 11, Ryzen 5 7600, RTX 3080 10 GB,
-32 GB RAM. Commits this session: 23a95d0 and a263128 (rebased onto the
-owners' 5d36a28/00f63a9; their work was kept). CI run 50581176957 for a263128
-passed all steps (Debian 13). Upstream request draft: docs/UPSTREAM_REQUEST.md
+32 GB RAM. Commits this session: 23a95d0, a263128, cc05bfb, e490a28, ab0efce,
+1f3f7a0 (rebased onto the owners' 5d36a28/00f63a9; their work was kept).
+Latest verified code commit 1f3f7a0: GitHub Actions run 50581926781 passed
+all steps (Debian 13, 26 unit tests, LJ host check with checkpoint/restart,
+3-profile QEMU matrix). Earlier CI details in tests/ci-a263128.txt and
+tests/ci-1f3f7a0.txt. Upstream request draft: docs/UPSTREAM_REQUEST.md
 (not sent by the agent).
 
 ### Setup completed (outside Git)
@@ -21,7 +24,7 @@ passed all steps (Debian 13). Upstream request draft: docs/UPSTREAM_REQUEST.md
   Unit tests: 26 pass on Windows Python.
 
 ### Verified this session (raw details in tests/shadps4-windows.txt,
-### tests/windows-build.txt, tests/ci-a263128.txt)
+### tests/windows-build.txt, tests/ci-a263128.txt, tests/ci-1f3f7a0.txt)
 - shadPS4 0.21.0 on the real GPU (RTX 3080, driver 621.47.0.0, Vulkan
   1.4.357) ran all three emulator stages:
   - smoke (Alpha 0.3 conservative): PASS, guest status 0.
@@ -29,7 +32,8 @@ passed all steps (Debian 13). Upstream request draft: docs/UPSTREAM_REQUEST.md
     2.42095215e-10, FD force rel error 6.31800257e-09, initial energy
     -44.2538930408 matches independent Python reference -44.25389304076215;
     checkpoint at 10,000 steps reloaded from text and continued 10,000 steps
-    matches the continuous run with position and energy error 0.
+    matches the continuous run with position and energy error 0; re-run after
+    the runner log-selection fix also PASS.
   - dialog (build/shad/FOLD00001): owner clicked Yes and OK; launch log shows
     the full dialog/probe/save sequence ending `exiting: 0`; compatibility.txt
     written. The console CE-34878-0 did not reproduce in shadPS4; that is
@@ -40,12 +44,13 @@ passed all steps (Debian 13). Upstream request draft: docs/UPSTREAM_REQUEST.md
   Current PS4 builds define FOLD_CONSERVATIVE (timing/flags deferred). Clock id
   4 is untested on real console.
 - Windows local PKG: 6,619,136 bytes, SHA256 f7764143...9d3a50, pkg_validate
-  28/28 OK. Local build only, not a release, not published; differs from the
+  28/28 OK, extracted eboot/right.sprx/libc.prx/libSceFios2.prx all match
+  inputs. Local build only, not a release, not published; differs from the
   Debian-built Alpha 0.3 candidate hash because toolchains/paths differ.
-- Tests: 23 Python unit tests pass on Windows; GitHub Actions run
-  50581176957 (commit a263128) passed host test, conservative test, 23 unit
-  tests, LJ host check and the 3-profile QEMU matrix on Debian 13. Local QEMU
-  was not possible (no WSL/Docker/qemu-x86_64 on this PC).
+- Tests: 26 Python unit tests pass on Windows; GitHub Actions run 50581926781
+  (commit 1f3f7a0) passed host test, conservative test, 26 unit tests, LJ host
+  check with checkpoint/restart and the 3-profile QEMU matrix on Debian 13.
+  Local QEMU was not possible (no WSL/Docker/qemu-x86_64 on this PC).
 - shadPS4 quirks: first launch in a fresh portable profile stalls after
   `Run:` and the second launch works (runner does a warm-up attempt); after
   guest exit(0) shadPS4 exits with process code 0x80000003 and prints
@@ -54,7 +59,10 @@ passed all steps (Debian 13). Upstream request draft: docs/UPSTREAM_REQUEST.md
 ### Still blocked / needs owner or console
 - Owner must test the Alpha 0.3 candidate on the GoldHEN 14.02 PS4 and
   retrieve /data/FoldPS4/alpha-0.3-launch.txt and compatibility.txt via FTP.
-  No physical console result was produced in this session.
+  No physical console result was produced in this session. The candidate file
+  is present at E:\Downloads\FoldPS4-Alpha-0.3-Runtime-Recovery.pkg (not
+  modified by the agent); a local Windows-built PKG with the same source also
+  exists at F:\AI\FoldPS4\IV0000-FOLD00001_00-FOLDPS4ALPHA0001.pkg.
 - Real folding remains gated on upstream: send docs/UPSTREAM_REQUEST.md
   (test assignment environment, signed Orbis CPU core distribution, core ABI
   and reference validation). No live work units were fetched or submitted.

@@ -159,8 +159,9 @@ shadPS4 0.21.0 quirks and findings:
 Regression status for commit a263128: GitHub Actions run 50581176957 passed
 host, conservative, 23 unit tests, LJ host kernel check and the 3-profile QEMU
 matrix on Debian 13. Local QEMU was not run on this Windows PC (no WSL, Docker
-or qemu-x86_64 available). See tests/ci-a263128.txt. Later commits add the
-checkpoint/restart check and 26 unit tests; the QEMU job re-runs on push.
+or qemu-x86_64 available). See tests/ci-a263128.txt. Latest verified commit
+1f3f7a0 adds the checkpoint/restart check and 26 unit tests; run 50581926781
+passed all steps including the QEMU matrix (tests/ci-1f3f7a0.txt).
 
 
 ## Alpha 0.3

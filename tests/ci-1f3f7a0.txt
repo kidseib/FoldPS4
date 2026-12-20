@@ -1,0 +1,18 @@
+Regression and QEMU reproduction - latest verified commit 1f3f7a0
+===============================================================
+GitHub Actions run 50581926781 (Ubuntu container debian:13), success:
+  Host diagnostic, Conservative recovery variant, Validator unit tests
+  (26 tests), Lennard-Jones host kernel check (with checkpoint/restart),
+  QEMU feature profile matrix (3 profiles) - all steps success.
+  https://github.com/kidseib/FoldPS4/actions/runs/50581926781
+
+Run history this session:
+- 50581176957 (a263128): success (23 unit tests, before checkpoint/restart).
+- 50581746684 (e490a28): failure in LJ host check (GCC -Werror warnings,
+  unused static helper and format-truncation); fixed in ab0efce.
+- 50581855396 (ab0efce): success.
+- 50581926781 (1f3f7a0): success.
+
+Local Windows Python run: 26 unit tests OK.
+Local QEMU was not possible: no WSL, Docker/Podman or qemu-x86_64 on this PC.
+QEMU results are Debian 13 CI evidence, not local or PS4 hardware evidence.

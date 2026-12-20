@@ -56,9 +56,14 @@
   confirmation pending; conservative build defers timing.
 - Unit tests: 26 PASS on Windows Python after adding checkpoint/restart
   validator cases (23 at the earlier CI run).
-- GitHub Actions run 50581176957 for commit a263128 PASS on Debian 13:
-  host diagnostic, conservative variant, 23 validator tests, LJ host kernel
-  check, QEMU feature matrix (3 profiles). Local QEMU not available on the
-  Windows host (no WSL/Docker/qemu-x86_64).
+- Windows PKG extraction: eboot.bin, right.sprx, libc.prx and libSceFios2.prx
+  byte-match build inputs (4/4).
+- GitHub Actions run 50581926781 for commit 1f3f7a0 PASS on Debian 13:
+  host diagnostic, conservative variant, 26 validator tests, LJ host kernel
+  check with checkpoint/restart, QEMU feature matrix (3 profiles). Earlier
+  run 50581176957 for a263128 also PASS; e490a28 failed GCC -Werror LJ host
+  build and was fixed in ab0efce. Local QEMU not available on the Windows
+  host (no WSL/Docker/qemu-x86_64).
 - Details: tests/shadps4-windows.txt, tests/windows-build.txt,
-  tests/ci-a263128.txt. Physical PS4 Alpha 0.3 retest remains pending.
+  tests/ci-a263128.txt, tests/ci-1f3f7a0.txt. Physical PS4 Alpha 0.3 retest
+  remains pending.

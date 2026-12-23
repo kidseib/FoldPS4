@@ -8,7 +8,8 @@ https://github.com/kidseib/FoldPS4/pull/3. Commits `668e855`, `67de212`,
 published.
 
 ### Hardware facts (issues #1 and #2, 2026-12-20)
-- #1: owner recovered the real Alpha 0.2/0.3 logs. The Alpha 0.3 log ends:
+- #1: owner recovered real Alpha 0.2/0.3 logs (freshness and which run is not
+  independently confirmed). The Alpha 0.3 log ends:
   `dialog finished: 3`, `get result returned: 1`, `button ID: 0`,
   `dialog terminate: 0`, `consent dialog: 0`. At `05c4ab3` the old dialog
   returned false and `main` returned 0 before any probe/save. Best-evidence

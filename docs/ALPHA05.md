@@ -9,8 +9,9 @@ PS4. Not published; not an official release. Issues #1 and #2 stay open.
 
 ## What the recovered logs show
 
-- Issue #1 comment (2026-12-20): the owner recovered the real
-  `/data/FoldPS4/alpha-0.3-launch.txt`. It ended:
+- Issue #1 comment (2026-12-20): the owner recovered real Alpha 0.2 and
+  Alpha 0.3 launch logs (freshness and which interaction produced them are
+  not independently confirmed). The Alpha 0.3 log ended:
   `dialog finished: 3`, `get result returned: 1`, `button ID: 0`,
   `dialog terminate: 0`, `consent dialog: 0`.
   At commit `05c4ab3`, `dialog()` treated a positive return as completion and

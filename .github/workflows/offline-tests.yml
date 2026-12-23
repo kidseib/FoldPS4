@@ -18,6 +18,8 @@ jobs:
         run: make test
       - name: Conservative recovery variant
         run: make test-conservative test-ui
+      - name: Startup log fallback host check
+        run: make test-log
       - name: Validator unit tests
         run: make test-tools
       - name: Lennard-Jones host kernel check

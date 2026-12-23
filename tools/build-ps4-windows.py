@@ -82,6 +82,7 @@ def main():
                           "-fno-fast-math", "-DFOLD_PS4=1",
                           "-isysroot", str(sdk), "-isystem", str(sdk / "include")]
     sources = {"probe": root / "src/probe.c", "ps4": root / "src/ps4.c",
+               "ps4log": root / "src/ps4log.c",
                "shad_smoke": root / "src/shad_smoke.c"}
     if (root / "src/lj.c").is_file():
         sources["lj"] = root / "src/lj.c"
@@ -97,8 +98,9 @@ def main():
         run([*link_common, *[build / f"{name}.o" for name in objects], *libs,
              sdk / "lib/crt1.o", "-o", build / output], env=env)
 
-    link("fold.elf", ["probe", "ps4"],
-         ["-lc", "-lkernel", "-lSceVideoOut", "-lScePad", "-lSceUserService"])
+    link("fold.elf", ["probe", "ps4", "ps4log"],
+         ["-lc", "-lkernel", "-lSceVideoOut", "-lScePad", "-lSceUserService",
+          "-lSceSysmodule", "-lSceSystemService"])
     link("smoke.elf", ["probe", "shad_smoke"], ["-lc", "-lkernel"])
     if "lj" in sources and "shad_physics" in sources:
         link("physics.elf", ["lj", "shad_physics"], ["-lc", "-lkernel"])

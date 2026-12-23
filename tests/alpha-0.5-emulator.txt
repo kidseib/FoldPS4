@@ -1,0 +1,57 @@
+FoldPS4 Alpha 0.5 emulator evidence (shadPS4 v0.21.0, Windows 11, RTX 3080)
+Not physical PS4 evidence.
+
+Smoke stage PASS (runner exit 0):
+  build/shad-smoke-alpha05b.txt/run-20261223-001015/report.txt
+  FoldPS4 alpha 0.5 - OFFLINE diagnostic
+  CPU flags / AVX OS support: deferred (not measured)
+  Velocity-Verlet local test: PASS
+  Steps: 2000000 | Time: not measured
+  Max relative energy error: 0.000001000
+  No network, work units, or scientific submissions.
+
+Physics stage PASS (runner exit 0):
+  build/shad-physics-alpha05b.txt/run-20261223-001031/report.txt
+  FoldPS4 offline physics kernel check - Lennard-Jones 12-6 (reduced units)
+  Not a Folding@home core, work unit, or scientific submission.
+  Dimer equilibrium energy error: 0
+  Dimer force error: 2.37383105e-15
+  Finite-difference force max rel error: 6.31800257e-09
+  Net force magnitude: 2.48253415e-16
+  Atoms: 13 | Steps: 20000 | dt: 0.00005
+  Initial energy: -44.2538930408
+  Final energy: -44.2538930445
+  Max relative energy drift: 2.42095215e-10
+  Checkpoint restart max position error: 0
+  Checkpoint restart energy error: 0
+  Elapsed: 0.006 s
+  Result: PASS
+  No network, work units, or scientific submissions.
+
+Controller UI boot in an isolated portable shadPS4 profile (staged fold image):
+  On screen: FOLDPS4 ALPHA 0.5 / READY / SHORT OFFLINE DIAGNOSTIC /
+             X RUN TEST CIRCLE EXIT / PRESS X TO START
+  /data/FoldPS4/alpha-0.5-launch.txt:
+  main entered: 0
+  version: FoldPS4 Alpha 0.5 (FOLD00001, SFO 01.00)
+  log path: /data/FoldPS4/alpha-0.5-launch.txt
+  video init begin: 0
+  video init done: 0
+  initial ready screen shown: 0
+  user service init begin: 0
+  user service init: 0
+  pad init begin: 0
+  pad init: 0
+  initial user: 1000
+  pad open begin: 0
+  pad opened: 0
+  ready screen shown: 0
+
+Final build recheck (commit d89d68e, build/fold.self c7210ad3..., PKG 3f7ccaae...):
+same READY boot and same startup log in a fresh isolated profile.
+
+Limits:
+- shadPS4 0.21.0 keyboard automation did not move past READY in this session.
+- X integer stage, X double-precision stage, report save hint and Circle/safe
+  exit were NOT driven in the emulator.
+- No physical PS4 test of Alpha 0.5 has been done.

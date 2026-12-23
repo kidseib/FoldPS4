@@ -1,5 +1,71 @@
 # Agent handoff — 2026-12-19 / Alpha 0.3 runtime-recovery candidate
 
+## Alpha 0.5 safe-exit candidate — 2026-12-23 (PR #3)
+
+Branch `alpha-0.5-safe-exit` from owner main `88366e1`; PR
+https://github.com/kidseib/FoldPS4/pull/3. Commits `668e855`, `67de212`,
+`d89d68e` plus this docs commit. `main` was not changed and no official PKG was
+published.
+
+### Hardware facts (issues #1 and #2, 2026-12-20)
+- #1: owner recovered the real Alpha 0.2/0.3 logs. The Alpha 0.3 log ends:
+  `dialog finished: 3`, `get result returned: 1`, `button ID: 0`,
+  `dialog terminate: 0`, `consent dialog: 0`. At `05c4ab3` the old dialog
+  returned false and `main` returned 0 before any probe/save. Best-evidence
+  cause of that recorded crash: early process exit/finalization after leaving
+  main, not the numeric loop. Which interaction produced the log is
+  unconfirmed. The earlier "no log" report was wrong.
+- #2: Alpha 0.4 passed both on-screen hardware tests; Circle exit showed the
+  crash/report screen and the console powered off. Manual teardown and return
+  from main are suspects, not proven. Do not ask the owner to reproduce the
+  Alpha 0.4 crash.
+
+### Alpha 0.5 changes (Alpha 0.4 UI kept)
+- Startup log is the first action in main; one open/append/write/close per line
+  with O_SYNC retry; version, `main entered` and a marker before each risky
+  call. Primary: `/data/FoldPS4/alpha-0.5-launch.txt`. Fallbacks:
+  `/data/FoldPS4-alpha-0.5-launch.txt`, `/data/FOLD00001/alpha-0.5-launch.txt`,
+  `/temp0/FoldPS4/alpha-0.5-launch.txt`, `/temp0/FoldPS4-alpha-0.5-launch.txt`.
+  Primary error and fallback path are recorded in the log.
+- Report save with fallbacks and on-screen `REPORT SAVED   CIRCLE EXIT` or
+  `REPORT NOT SAVED   PHOTOGRAPH`; log records path or error. No message dialog
+  exists, so no report dialog can block startup.
+- `safe_exit`: no manual pad/user/VideoOut/direct-memory teardown and no return
+  from main; loads internal SYSTEM_SERVICE, calls
+  `sceSystemServiceLoadExec("exit", NULL)`, logs the result and sleeps forever
+  if it returns. Used for init failures, controller error timeout and Circle.
+- Same title ID FOLD00001, content ID IV0000-FOLD00001_00-FOLDPS4ALPHA0001,
+  SFO VERSION 01.00.
+
+### Validation
+- GitHub Actions Offline CPU tests PASS for `d89d68e`: run 51284787808 (push)
+  and run 51284794347 (PR); all steps including new `make test-log`, 26 unit
+  tests, LJ host check, 3-profile QEMU. Details: tests/ci-d89d68e.txt. Earlier
+  run for `67de212` failed only on a GCC format-truncation warning in
+  `src/ps4log.c`; fixed in `d89d68e`.
+- Windows local PKG: 6,619,136 bytes, SHA256
+  `3f7ccaae8bbfae20644fd22e560b637f1baf5b4fe6bcce7b79426c98f7c1745f`
+  (`build/fold.self` `c7210ad3...`). `pkg_validate` 28/28 OK
+  (tests/alpha-0.5-pkg-validation.txt); extracted eboot matches build/fold.self;
+  libc.prx/libSceFios2.prx/right.sprx match SDK samples; imports SceSysmodule
+  and SceSystemService, no MsgDialog. Candidate at
+  `F:\AI\FoldPS4\IV0000-FOLD00001_00-FOLDPS4ALPHA0001.pkg`; NOT published.
+- shadPS4 v0.21.0: smoke PASS, physics PASS; UI READY boot in an isolated
+  profile writes the startup log with version and markers
+  (tests/alpha-0.5-emulator.txt). X stages, report save hint and Circle/safe_exit
+  were NOT driven in the emulator.
+- CI does not build a PKG (no OpenOrbis SDK/LLVM in workflow). No local GCC/make
+  on Windows; `make test-log` ran only in Debian CI.
+- NOT tested: physical PS4 Alpha 0.5. Issues #1 and #2 remain open.
+
+### Next actions
+1. Owner tests the Alpha 0.5 branch candidate once: install over old FoldPS4,
+   press X, X, photograph the result, press Circle once. Do not repeat a crash.
+2. Owner sends `/data/FoldPS4/alpha-0.5-launch.txt`, `compatibility.txt` and a
+   photo. If the primary path failed, the log records the fallback path.
+3. Review PR #3; record the real result in HANDOFF/QA; merge only after review
+   and the hardware result; one official PKG from integrated main.
+
 ## Local Windows session — shadPS4 desktop + offline LJ kernel (2026-12-19/20)
 
 Working copy: F:\AI\FoldPS4 on Windows 11, Ryzen 5 7600, RTX 3080 10 GB,
@@ -237,3 +303,8 @@ created. See docs/ALPHA04.md. Alpha 0.4 uses VideoOut and Pad instead of system
 dialogs and performs no filesystem writes. Native verification is pending;
 do not infer root cause or mark issue #1 fixed yet. Prior emulator passes are
 historical Alpha 0.3 evidence only.
+
+Update 2026-12-23: superseded by the Alpha 0.5 section at the top. The owner
+recovered the Alpha 0.3 log (#1) and Alpha 0.4 passed both hardware tests but
+Circle exit crashed (#2). The Alpha 0.5 branch adds startup logging, report
+status and safe exit; real PS4 test pending.

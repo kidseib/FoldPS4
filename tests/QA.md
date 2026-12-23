@@ -79,3 +79,30 @@
 - VideoOut/Pad/UserService native ELF/SELF/PKG built, all 28 static checks
   passed, four extracted files byte-match. No message-dialog imports.
 - New controller UI not guest/hardware tested. No report files expected.
+
+## Alpha 0.5 branch candidate (PR #3, 2026-12-23)
+- Real hardware facts: recovered Alpha 0.3 log (#1) shows
+  `get result returned: 1`, `button ID: 0`, `consent dialog: 0`; the old
+  dialog returned false and main returned 0 before the numeric test. Earlier
+  "no log" was wrong. Alpha 0.4 passed both on-screen tests on the real PS4,
+  then Circle exit crashed and powered off the console (#2).
+- Changes: keep the Alpha 0.4 controller UI and tests; add a flushed per-line
+  startup log with fallback paths and primary-error record, version and startup
+  markers, report save status on screen, no system message dialog, and
+  safe_exit via SYSTEM_SERVICE + LoadExec("exit") with no manual VideoOut or
+  direct-memory teardown and no return from main.
+- Host/CI: GitHub Actions run 51284787808 (push) and run 51284794347 (PR) PASS
+  for commit d89d68e, including new make test-log, host full/conservative, UI
+  test, 26 unit tests, LJ host check and 3 QEMU profiles. Earlier run
+  51284154746 for 67de212 failed only on a GCC -Werror=format-truncation
+  warning in src/ps4log.c; fixed in d89d68e. Details: tests/ci-d89d68e.txt.
+- Local Windows build: PKG 6,619,136 bytes, SHA256
+  3f7ccaae8bbfae20644fd22e560b637f1baf5b4fe6bcce7b79426c98f7c1745f;
+  pkg_validate 28/28 OK (tests/alpha-0.5-pkg-validation.txt); extracted eboot
+  matches build/fold.self; SDK module comparisons match.
+- Emulator: shadPS4 v0.21.0 smoke PASS and physics PASS; UI reaches READY and
+  writes /data/FoldPS4/alpha-0.5-launch.txt with version and markers
+  (tests/alpha-0.5-emulator.txt). Keyboard automation did not move past READY;
+  X stages, report save hint and Circle/safe_exit were NOT driven in emulator.
+- Not verified: physical PS4 Alpha 0.5. CI does not build a PKG (no OpenOrbis
+  SDK/LLVM in workflow). Local PKG not published. Issues #1/#2 remain open.

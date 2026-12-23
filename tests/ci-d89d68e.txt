@@ -1,0 +1,25 @@
+Offline CPU tests CI - commit d89d68e9b722df21e528cd549e4ecffd254c1e52
+=========================================================================
+GitHub Actions run 51284787808 (push), conclusion success:
+  host-and-qemu job, all steps success:
+  - Host diagnostic
+  - Conservative recovery variant
+  - Startup log fallback host check (make test-log)
+  - Validator unit tests (26 tests)
+  - Lennard-Jones host kernel check
+  - QEMU feature profile matrix (3 profiles)
+  https://github.com/kidseib/FoldPS4/actions/runs/51284787808
+
+Pull request run 51284794347, conclusion success:
+  https://github.com/kidseib/FoldPS4/actions/runs/51284794347
+
+Earlier run 51284154746 for commit 67de212 failed at Startup log fallback host
+check: GCC -Werror=format-truncation on src/ps4log.c line 88. Fixed in d89d68e.
+
+Notes:
+- Debian 13 container, GCC 14.2.0. Local Windows has no GCC/make, so
+  make test-log ran only in CI.
+- CI does NOT build a PKG: the workflow installs build-essential, python3 and
+  qemu-user only; it has no OpenOrbis SDK or LLVM. The tester PKG is the local
+  Windows build recorded in tests/alpha-0.5-windows-build.txt.
+- CI results are not physical PS4 evidence.

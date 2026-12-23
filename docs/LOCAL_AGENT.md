@@ -130,6 +130,17 @@ handoff and QA documentation, exact commit and reproducible commands. Stop
 starting new work at 100 minutes and finish cleanly by 110 minutes.
 
 
+## Alpha 0.5 continuation
+Read docs/ALPHA05.md, PR #3, issues #1 and #2. The owner later recovered the
+Alpha 0.3 log: the old dialog returned false and main returned 0 before the
+numeric test. Alpha 0.4 passed both on-screen tests on the real PS4, then
+Circle exit showed a crash screen and the console powered off (issue #2).
+Branch `alpha-0.5-safe-exit` keeps the Alpha 0.4 controller UI and adds a
+flushed startup log with fallbacks, report save status and a system-service
+exit path. Next: the owner tests the Alpha 0.5 branch candidate once and sends
+`/data/FoldPS4/alpha-0.5-launch.txt`, `compatibility.txt` and a photo. Do not
+publish an official PKG until the hardware result and PR review are complete.
+
 ## Alpha 0.4 continuation
 Read docs/ALPHA04.md and issue #1. Alpha 0.3 again failed on the real console,
 with no entry in the manually created log folder. The next test is the

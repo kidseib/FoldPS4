@@ -1,0 +1,28 @@
+Local Windows build for Alpha 0.5 (LLVM 19.1.7 + OpenOrbis v0.5.4):
+  cd F:/AI/FoldPS4
+  export OO_PS4_TOOLCHAIN=F:/AI/openorbis/OpenOrbis/PS4Toolchain
+  export LLVM_BIN=F:/AI/llvm19/bin
+  python tools/build-ps4-windows.py --pkg
+  exit 0 (log: build/alpha05-build.log)
+
+Package:
+  File: IV0000-FOLD00001_00-FOLDPS4ALPHA0001.pkg
+  Size: 6619136 bytes
+  SHA256: 3f7ccaae8bbfae20644fd22e560b637f1baf5b4fe6bcce7b79426c98f7c1745f
+  Title ID FOLD00001, content ID IV0000-FOLD00001_00-FOLDPS4ALPHA0001,
+  SFO VERSION 01.00.
+
+Build artifacts:
+  build/fold.self SHA256: c7210ad36c399b67059e49375c47238cfdeb3645b94f14effcabc04b49295fe2
+  sce_sys/param.sfo SHA256: 6a7ee923207bb9cc29fd1fe6fcde08c664f29814749004fb0cc26d44d218dae1
+
+Validator and extraction:
+  pkg_validate exit 0: 28 OK, 0 FAIL (tests/alpha-0.5-pkg-validation.txt)
+  pkg_extract exit 0:
+  - extracted uroot/eboot.bin SHA256 c7210ad3... matches build/fold.self
+  - libc.prx, libSceFios2.prx and right.sprx match the SDK sample inputs
+  - ELF undefined imports include sceSysmoduleLoadModuleInternal and
+    sceSystemServiceLoadExec; no MsgDialog import.
+
+This is a local branch build, not an official release and not published.
+GitHub Actions does not install OpenOrbis/LLVM and does not build a PKG.

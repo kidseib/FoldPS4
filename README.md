@@ -1,4 +1,4 @@
-# FoldPS4 — Alpha 0.4 controller-screen recovery candidate (offline compatibility diagnostic)
+# FoldPS4 — Alpha 0.5 branch candidate (offline controller diagnostic with startup log and safe exit)
 
 Unofficial independent research project. Not affiliated with or endorsed by Folding@home.
 **This PKG does not fold proteins or send data.** It is the first executable
@@ -19,26 +19,43 @@ separate emulator-only test. On Windows with LLVM 19 and OpenOrbis v0.5.4, use
 `python tools/build-ps4-windows.py --pkg` and
 `python tools/test-shadps4-windows.py --emulator <shadPS4.exe>` (add
 `--kind physics` for the offline Lennard-Jones kernel check).
-shadPS4 v0.21.0 on a desktop RTX 3080 ran the smoke, physics and dialog stages
-successfully; that is emulator evidence only, not physical PS4 success.
+shadPS4 v0.21.0 on a desktop RTX 3080 ran the Alpha 0.5 smoke and physics
+stages and reached the controller READY screen with a startup log; X/Circle
+stages were not driven in the emulator. That is emulator evidence only, not
+physical PS4 success.
 
 ## Hardware status
 
 Alpha 0.1 installed but failed to launch. Alpha 0.2 and Alpha 0.3 launched
 on GoldHEN 14.02 but crashed after the diagnostic was requested (CE-34878-0).
-Alpha 0.3 passed shadPS4 guest testing, but the owner found no log even after
-manually creating /data/FoldPS4. Alpha 0.4 removes system message dialogs and
-filesystem writes from the native diagnostic entirely, using VideoOut + Pad.
-See [recovery investigation](docs/ALPHA04.md) and [issue #1](https://github.com/kidseib/FoldPS4/issues/1).
+The owner later recovered the Alpha 0.3 log: the old consent dialog returned
+false and `main` returned 0 before the numerical test. Earlier "no log" was
+incorrect. Alpha 0.4 passed both on-screen diagnostics on the real PS4, then
+Circle exit showed a crash screen and the console powered off
+([issue #2](https://github.com/kidseib/FoldPS4/issues/2)).
+Alpha 0.5 keeps the Alpha 0.4 VideoOut + Pad UI and adds a disk-flushed
+startup log, report save status and a system-service exit path. It is on
+branch `alpha-0.5-safe-exit` in [PR #3](https://github.com/kidseib/FoldPS4/pull/3)
+and has NOT been tested on physical hardware. Not an official release.
+See [Alpha 0.5 notes](docs/ALPHA05.md), [Alpha 0.4 notes](docs/ALPHA04.md) and
+[issue #1](https://github.com/kidseib/FoldPS4/issues/1).
 
 ## Try the native build
 
 1. Enable your existing GoldHEN; do not upgrade firmware.
-2. Remove only the previous FoldPS4 app and install the Alpha 0.4 PKG.
+2. Remove only the previous FoldPS4 app and install the Alpha 0.5 branch
+   tester PKG (hash and path in [docs/ALPHA05.md](docs/ALPHA05.md)). It is not
+   an official release.
 3. On the READY screen press X to run a short integer test.
 4. At INTEGER PASS press X again for the bounded double-precision oscillator.
-5. Photograph DIAGNOSTIC PASS/FAIL; press Circle to exit. If a crash occurs,
-   report the last visible stage. No FTP files are required or written.
+5. Photograph DIAGNOSTIC PASS/FAIL and the report hint. Press Circle once and
+   note if the app returns to the menu safely, freezes, or crashes. Test once;
+   do not repeat a crash.
+6. Copy `/data/FoldPS4/alpha-0.5-launch.txt` and
+   `/data/FoldPS4/compatibility.txt` to your PC and send them with the photo.
+   If the primary path failed, the log records the fallback path; check
+   `/data/FoldPS4-alpha-0.5-launch.txt`, `/data/FOLD00001/alpha-0.5-launch.txt`,
+   `/temp0/FoldPS4/alpha-0.5-launch.txt` or `/temp0/FoldPS4-alpha-0.5-launch.txt`.
    If the app shows CONTROLLER ERROR, close it normally with the PS button.
 
 The host full CPU probe and emulator-only Lennard-Jones test remain separate.

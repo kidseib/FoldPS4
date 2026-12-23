@@ -89,7 +89,7 @@ int fold_report(const FoldProbe *p,char *buf,size_t size) {
     unsigned ppb=(p->max_energy_error>=0.0 && p->max_energy_error<1.0)?
         (unsigned)(p->max_energy_error*1e9+0.5):1000000000U;
     return snprintf(buf,size,
-        "FoldPS4 alpha 0.4 - OFFLINE diagnostic\n"
+        "FoldPS4 alpha 0.5 - OFFLINE diagnostic\n"
         "CPU flags / AVX OS support: deferred (not measured)\n"
         "Velocity-Verlet local test: %s\n"
         "Steps: %u | Time: not measured\n"
@@ -98,7 +98,7 @@ int fold_report(const FoldProbe *p,char *buf,size_t size) {
         p->passed?"PASS":"FAIL",p->steps,ppb/1000000000U,ppb%1000000000U);
 #else
     return snprintf(buf,size,
-        "FoldPS4 alpha 0.4 - OFFLINE diagnostic\n"
+        "FoldPS4 alpha 0.5 - OFFLINE diagnostic\n"
         "CPU: %s family %u model %u stepping %u\n"
         "SSE2: %s | SSE4.1: %s\n"
         "AVX CPU: %s | AVX OS: %s | AVX2: %s\n"

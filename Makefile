@@ -14,7 +14,7 @@ CPU_FLAGS := -march=x86-64 -mtune=btver2
 PYTHON ?= python3
 QEMU ?= qemu-x86_64
 CFLAGS_PS4 := -DFOLD_CONSERVATIVE -DFOLD_PS4=1 $(CPU_FLAGS) --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -O2 -ffp-contract=off -fno-fast-math -isysroot $(SDK) -isystem $(SDK)/include
-.PHONY: host test test-conservative test-qemu test-tools test-ui test-lj ps4 shad-stage shad-smoke-stage shad-physics-stage clean
+.PHONY: host test test-conservative test-qemu test-tools test-ui test-log test-lj ps4 shad-stage shad-smoke-stage shad-physics-stage clean
 host: build/probe
 build/probe: src/host.c src/probe.c src/probe.h Makefile
 	mkdir -p build
@@ -33,6 +33,13 @@ test-ui:
 	mkdir -p build
 	$(CC_HOST) -std=c11 -Wall -Wextra -Werror tests/recovery_ui_test.c -o build/recovery-ui-test
 	./build/recovery-ui-test
+build/log-host: src/ps4log.c src/ps4log.h tests/host_log.c Makefile
+	mkdir -p build
+	$(CC_HOST) $(CPU_FLAGS) -std=gnu11 -O2 -Wall -Wextra -Werror -Isrc src/ps4log.c tests/host_log.c -o $@
+test-log: build/log-host
+	mkdir -p build/log-test
+	rm -rf build/log-test/* build/log-test/.[!.]* 2>/dev/null || true
+	./build/log-host build/log-test
 test-tools:
 	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'
 build/lj-host: src/host_lj.c src/lj.c src/lj.h Makefile
@@ -50,11 +57,14 @@ ps4: $(CONTENT_ID).pkg
 build/probe.o: src/probe.c src/probe.h Makefile
 	mkdir -p build
 	$(PS4_CC) $(CFLAGS_PS4) -c $< -o $@
-build/ps4.o: src/ps4.c src/probe.h src/recovery_ui.h Makefile
+build/ps4log.o: src/ps4log.c src/ps4log.h Makefile
 	mkdir -p build
 	$(PS4_CC) $(CFLAGS_PS4) -c $< -o $@
-build/fold.elf: build/probe.o build/ps4.o
-	$(PS4_LD) -m elf_x86_64 -pie --script $(SDK)/link.x --eh-frame-hdr -L$(SDK)/lib $^ -lc -lkernel -lSceVideoOut -lScePad -lSceUserService $(SDK)/lib/crt1.o -o $@
+build/ps4.o: src/ps4.c src/probe.h src/ps4log.h src/recovery_ui.h Makefile
+	mkdir -p build
+	$(PS4_CC) $(CFLAGS_PS4) -c $< -o $@
+build/fold.elf: build/probe.o build/ps4.o build/ps4log.o
+	$(PS4_LD) -m elf_x86_64 -pie --script $(SDK)/link.x --eh-frame-hdr -L$(SDK)/lib $^ -lc -lkernel -lSceVideoOut -lScePad -lSceUserService -lSceSysmodule -lSceSystemService $(SDK)/lib/crt1.o -o $@
 eboot.bin build/fold.oelf &: build/fold.elf
 	$(BIN)/create-fself -in=$< -out=build/fold.oelf --eboot eboot.bin --paid 0x3800000000000011
 # Developer-only emulator stage, not a new PKG.

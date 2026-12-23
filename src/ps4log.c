@@ -79,13 +79,13 @@ int fold_log_open(FoldLogTarget *target, const FoldLogCandidate *candidates,
         int failed = 0;
         join_path(path, sizeof(path), dir, file);
         if (dir[0] && mkdir(dir, 0755) < 0 && errno != EEXIST) {
-            snprintf(why, sizeof(why), "mkdir %s errno=%d", dir, errno);
+            snprintf(why, sizeof(why), "mkdir %.140s errno=%d", dir, errno);
             failed = 1;
         }
         if (!failed) {
             int fd = open_sync(path, O_WRONLY | O_CREAT | O_APPEND, 0644);
             if (fd < 0) {
-                snprintf(why, sizeof(why), "open %s errno=%d", path, errno);
+                snprintf(why, sizeof(why), "open %.140s errno=%d", path, errno);
                 failed = 1;
             } else {
                 close(fd);
